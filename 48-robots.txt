@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://controlroomarabic.github.io/sitemap.xml
