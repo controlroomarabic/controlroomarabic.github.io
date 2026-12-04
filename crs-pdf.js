@@ -48,3 +48,5 @@ function nav(){var n=document.querySelector('nav[aria-label="التنقل"]');if
   Array.prototype.forEach.call(n.querySelectorAll("a"),function(l,i){var m=l.querySelector("small");if(m)m.textContent=("0"+(i+1)).slice(-2)})}
 new MutationObserver(nav).observe(document.documentElement,{childList:true,subtree:true});nav();
 })();
+
+(function(){function o(){if(location.hash==="#pdf"&&window.__crsPdfOpen){window.__crsPdfOpen();var t=document.getElementById("pdf");if(t)t.scrollIntoView({block:"start"});return true}return false}var n=0,i=setInterval(function(){if(o()||++n>40)clearInterval(i)},250);window.addEventListener("hashchange",o)})();
