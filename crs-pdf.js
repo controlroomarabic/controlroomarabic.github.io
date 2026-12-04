@@ -1,0 +1,38 @@
+(function(){
+var T=["دور المشغّل في مراقبة العمل", "صلاحية إيقاف العمل", "تقرير الحوادث", "حقوق العاملين وواجب الرعاية", "الإضاءة", "مكان الكاميرات", "خريطة التغطية", "التتبع من كاميرا لكاميرا", "تأمين المساحات المفتوحة", "البوابات وقت الذروة", "التنبيهات الكاذبة والطوارئ", "لغة الجسد والسلوك المشبوه", "دوم وبوليت ومتحركة", "الشفت في غرفة التحكم", "المشغّل: دوره والمطلوب منه", "الفوكس والكشف", "تقرير الحادث وسرعة البلاغ", "تسليم الشفت", "الإشراف وإدارة غرفة التحكم", "من المخالفة للتقرير"];
+var BASE="https://crs-episodes-pdf.surge.sh/episode-";
+var L=[["يوتيوب","https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ"],["تيك توك","https://www.tiktok.com/@control.room.arab"],["لينكد إن","https://www.linkedin.com/company/control-room-arabic"]];
+var KEY="crs-pdf-ok";
+function ok(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
+function build(){
+  var s=el("section",{"class":"crs-sec",id:"pdf"});
+  s.appendChild(el("p",{"class":"crs-label"},"تحميل مجاني"));
+  s.appendChild(el("h2",null,"تحميل الحلقات PDF"));
+  var p=el("p",{"class":"crs-p"},"كل حلقات القناة متاحة كعروض PDF مفصّلة تقدر تحمّلها وتذاكرها في أي وقت. التحميل مجاني، وكل اللي عليك إنك تتابع القناة على المنصات دي.");
+  p.style.marginTop="8px";s.appendChild(p);
+  var gate=el("div");gate.style.cssText="background:var(--crs-panel);border:1px solid var(--crs-line);border-radius:6px;padding:16px 20px;margin:14px 0";
+  var g1=el("p",{"class":"crs-p"},"الأول اضغط على كل زر واشترك، وبعدها علّم على اشتركت:");g1.style.marginBottom="12px";gate.appendChild(g1);
+  var row=el("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:10px";
+  var seen={};var cb=el("input",{type:"checkbox"});cb.disabled=true;var go=el("button",{type:"button","class":"crs-btn crs-btn-primary"},"افتح التحميل");go.disabled=true;go.style.marginTop="12px";
+  function upd(){var all=L.every(function(x){return seen[x[0]]});cb.disabled=!all;lab.style.opacity=all?1:.5;lab.style.cursor=all?"pointer":"not-allowed";if(!all)cb.checked=false;go.disabled=!(all&&cb.checked)}
+  L.forEach(function(x){var a=el("a",{"class":"crs-btn",href:x[1],target:"_blank",rel:"noopener noreferrer"},"اشترك في "+x[0]);a.addEventListener("click",function(){seen[x[0]]=true;a.classList.add("crs-btn-primary");a.textContent="✓ اشترك في "+x[0];upd()});row.appendChild(a)});
+  gate.appendChild(row);
+  var lab=el("label");lab.style.cssText="display:flex;align-items:center;gap:10px;margin-top:14px;opacity:.5;cursor:not-allowed";
+  lab.appendChild(cb);lab.appendChild(el("span",null,"اشتركت"));gate.appendChild(lab);gate.appendChild(go);
+  cb.addEventListener("change",upd);
+  var thanks=el("p",{"class":"crs-p"},"شكرًا إنك معانا. التحميل اتفتح لك.");thanks.style.color="var(--crs-cyan)";thanks.style.display="none";
+  var grid=el("div");grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px";
+  var cards=[];
+  T.forEach(function(t,i){var n=("0"+(i+1)).slice(-2);var c=el("div");c.style.cssText="display:flex;align-items:center;gap:12px;background:var(--crs-panel);border:1px solid var(--crs-line);border-radius:6px;padding:14px 16px;text-decoration:none;color:inherit;opacity:.5";
+    var a=el("span",null,n);a.style.cssText="color:var(--crs-cyan);font-weight:800;min-width:30px";var b=el("span",null,t);b.style.flex="1";var d=el("span",null,"مقفول");d.style.cssText="color:var(--crs-dim);font-size:14px";
+    c.appendChild(a);c.appendChild(b);c.appendChild(d);grid.appendChild(c);cards.push([c,d,n])});
+  function unlock(){gate.style.display="none";thanks.style.display="block";cards.forEach(function(x){var c=x[0],a=el("a",{href:BASE+x[2]+".pdf",target:"_blank",rel:"noopener",download:"episode-"+x[2]+".pdf"});a.style.cssText=c.style.cssText.replace("opacity:.5","opacity:1");a.style.opacity="1";while(c.firstChild)a.appendChild(c.firstChild);x[1].textContent="تحميل PDF";x[1].style.color="var(--crs-cyan)";c.parentNode.replaceChild(a,c)})}
+  go.addEventListener("click",function(){try{localStorage.setItem(KEY,"1")}catch(e){}unlock()});
+  s.appendChild(thanks);s.appendChild(gate);s.appendChild(grid);
+  if(ok())unlock();
+  return s}
+function place(){if(document.getElementById("pdf"))return;var a=document.getElementById("about");if(a&&a.parentNode)a.parentNode.insertBefore(build(),a)}
+new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
+place();
+})();
