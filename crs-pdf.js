@@ -6,7 +6,7 @@ var KEY="crs-pdf-ok";
 function ok(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
 function build(){
-  var s=el("section",{"class":"crs-sec",id:"pdf"});
+  var w=el("div",{id:"pdf"});w.style.cssText="margin:28px 0 8px;text-align:center";var tg=el("button",{type:"button","aria-expanded":"false","aria-controls":"pdf-panel"},"تحميل");tg.style.cssText="background:none;border:0;color:var(--crs-dim);font:600 13px CrsCairo,sans-serif;cursor:pointer;padding:6px 14px;text-decoration:underline;text-underline-offset:4px";w.appendChild(tg);var s=el("section",{"class":"crs-sec",id:"pdf-panel"});s.style.cssText="display:none;text-align:start;margin-top:12px";w.appendChild(s);window.__crsPdfOpen=function(){s.style.display="block";tg.setAttribute("aria-expanded","true")};tg.addEventListener("click",function(){var o=s.style.display!=="none";s.style.display=o?"none":"block";tg.setAttribute("aria-expanded",o?"false":"true")});
   s.appendChild(el("p",{"class":"crs-label"},"تحميل مجاني"));
   s.appendChild(el("h2",null,"تحميل الحلقات PDF"));
   var p=el("p",{"class":"crs-p"},"كل حلقات القناة متاحة كعروض PDF مفصّلة تقدر تحمّلها وتذاكرها في أي وقت. التحميل مجاني، وكل اللي عليك إنك تتابع القناة على المنصات دي.");
@@ -31,8 +31,8 @@ function build(){
   go.addEventListener("click",function(){try{localStorage.setItem(KEY,"1")}catch(e){}unlock()});
   s.appendChild(thanks);s.appendChild(gate);s.appendChild(grid);
   if(ok())unlock();
-  return s}
-function place(){if(document.getElementById("pdf"))return;var a=document.getElementById("about");if(a&&a.parentNode)a.parentNode.insertBefore(build(),a)}
+  return w}
+function place(){if(document.getElementById("pdf"))return;var a=document.getElementById("contact");if(a&&a.parentNode)a.parentNode.insertBefore(build(),a.nextSibling)}
 new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
 place();
 })();
@@ -43,7 +43,7 @@ function nav(){var n=document.querySelector('nav[aria-label="التنقل"]');if
   var a=document.createElement("a");a.setAttribute("href","#pdf");
   var sm=document.createElement("small");a.appendChild(sm);a.appendChild(document.createTextNode("تحميل"));
   a.addEventListener("click",function(e){e.preventDefault();var x=document.querySelector(".crs-drawer-x");if(x)x.click();
-    setTimeout(function(){var t=document.getElementById("pdf");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},260)});
+    setTimeout(function(){if(window.__crsPdfOpen)window.__crsPdfOpen();var t=document.getElementById("pdf");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},260)});
   ref.parentNode.insertBefore(a,ref.nextSibling);
   Array.prototype.forEach.call(n.querySelectorAll("a"),function(l,i){var m=l.querySelector("small");if(m)m.textContent=("0"+(i+1)).slice(-2)})}
 new MutationObserver(nav).observe(document.documentElement,{childList:true,subtree:true});nav();
