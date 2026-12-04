@@ -36,3 +36,15 @@ function place(){if(document.getElementById("pdf"))return;var a=document.getElem
 new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
 place();
 })();
+
+(function(){
+function nav(){var n=document.querySelector('nav[aria-label="التنقل"]');if(!n||n.querySelector('a[href="#pdf"]'))return;
+  var ref=n.querySelector('a[href="#episodes"]');if(!ref)return;
+  var a=document.createElement("a");a.setAttribute("href","#pdf");
+  var sm=document.createElement("small");a.appendChild(sm);a.appendChild(document.createTextNode("تحميل"));
+  a.addEventListener("click",function(e){e.preventDefault();var x=document.querySelector(".crs-drawer-x");if(x)x.click();
+    setTimeout(function(){var t=document.getElementById("pdf");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},260)});
+  ref.parentNode.insertBefore(a,ref.nextSibling);
+  Array.prototype.forEach.call(n.querySelectorAll("a"),function(l,i){var m=l.querySelector("small");if(m)m.textContent=("0"+(i+1)).slice(-2)})}
+new MutationObserver(nav).observe(document.documentElement,{childList:true,subtree:true});nav();
+})();
