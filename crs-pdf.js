@@ -176,10 +176,13 @@ jump();window.addEventListener("hashchange",jump);
     }
   }
 
-  function init(){
+  function ensureCSS(){
     if(!document.getElementById("crs-view-css")){
       var st=el("style",{id:"crs-view-css"});st.textContent=CSS;document.head.appendChild(st);
     }
+  }
+  function init(){
+    ensureCSS();
     var root=document.querySelector(".crs");
     if(root&&!document.getElementById("crs-welcome")){
       var bar=root.querySelector(".crs-bar");
@@ -202,9 +205,22 @@ jump();window.addEventListener("hashchange",jump);
     setTimeout(function(){go(v)},30);
   },true);
   window.addEventListener("hashchange",route);
-  var mo=new MutationObserver(function(){init()});
-  mo.observe(document.documentElement,{childList:true,subtree:true});
-  setTimeout(function(){mo.disconnect()},20000);
-  init();
-  route();
+  function ready(){var r=document.querySelector(".crs");return !!(r&&r.querySelector(".crs-hero2")&&document.querySelector('nav[aria-label="التنقل"]'))}
+  function boot(){
+    var n=0;
+    (function tick(){
+      if(ready()){
+        setTimeout(function(){
+          init();route();
+          setTimeout(function(){if(!document.getElementById("crs-welcome"))init()},1500);
+          setTimeout(function(){if(!document.getElementById("crs-welcome"))init()},4000);
+        },400);
+        return;
+      }
+      if(++n<60)setTimeout(tick,150);
+    })();
+  }
+  ensureCSS();
+  window.addEventListener("hashchange",route);
+  boot();
 })();
