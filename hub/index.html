@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المنصات — غرفة التحكم بالعربي</title>
-<meta name="description" content="كل منصات غرفة التحكم بالعربي في مكان واحد: الموقع، يوتيوب، تيك توك، لينكد إن، فيسبوك.">
+<meta name="description" content="كل منصات غرفة التحكم بالعربي في مكان واحد، مع رمز QR لكل منصة.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="https://controlroom-app.surge.sh/icons/icon-192.png">
 <link rel="icon" type="image/png" href="https://controlroom-app.surge.sh/icons/icon-192.png">
@@ -15,61 +15,82 @@
 <meta name="theme-color" content="#05080a">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;background:#05080a;color:#e9f1f5;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:calc(env(safe-area-inset-top) + 26px) 18px calc(env(safe-area-inset-bottom) + 26px)}
-main{max-width:460px;margin:0 auto;text-align:center}
-img.logo{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 12px}
-h1{font-size:22px;margin:0 0 6px;font-weight:700}
-p.tag{margin:0 0 22px;color:#9fb0ba;font-size:14px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
-a.tile{display:flex;flex-direction:column;align-items:center;gap:8px;background:#0d151c;border:1px solid #1b2530;border-radius:18px;padding:14px 6px;text-decoration:none;color:#e9f1f5}
-a.tile:active{background:#122029;border-color:#274355}
-.ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+body{margin:0;min-height:100vh;background:#05080a;color:#e9f1f5;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 22px)}
+main{max-width:460px;margin:0 auto}
+.top{text-align:center}
+img.logo{width:76px;height:76px;border-radius:19px;display:block;margin:0 auto 10px}
+h1{font-size:21px;margin:0 0 5px;font-weight:700}
+p.tag{margin:0 0 18px;color:#9fb0ba;font-size:13.5px;line-height:1.7}
+.row{display:flex;align-items:center;gap:10px;background:#0d151c;border:1px solid #1b2530;border-radius:18px;padding:11px 12px;margin-bottom:11px}
+a.go{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;text-decoration:none;color:#e9f1f5}
+a.go:active{opacity:.75}
+button.qr{flex:0 0 auto;width:84px;height:84px;background:#fff;border:0;border-radius:12px;padding:5px;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+button.qr:active{transform:scale(.97)}
+.qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.ic{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center}
 .ic svg{width:25px;height:25px;fill:#fff}
-.name{font-size:13px;color:#c8d6de;line-height:1}
-a.approw{display:flex;align-items:center;gap:12px;background:#0d151c;border:1px solid #1b2530;border-radius:18px;padding:12px 14px;text-decoration:none;color:#e9f1f5;text-align:right}
-a.approw:active{background:#122029}
-a.approw .ic{background:#1f9d55}
-a.approw .tx{flex:1 1 auto;display:flex;flex-direction:column;gap:3px}
-a.approw .tx b{font-size:15px}
-a.approw .tx small{color:#8ea1ac;font-size:12px}
-a.approw .apk{flex:0 0 auto;background:#1f9d55;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:11px}
-footer{color:#5f7079;font-size:11px;margin-top:18px;line-height:1.7}
+.tx{flex:1 1 auto;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:right}
+.tx b{font-size:15.5px}
+.tx small{color:#8ea1ac;font-size:11.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.lb{position:fixed;inset:0;background:rgba(3,6,8,.94);display:flex;align-items:center;justify-content:center;z-index:99;padding:18px}
+.lb[hidden]{display:none}
+.lbin{text-align:center}
+.lbqr{background:#fff;padding:18px;border-radius:18px;display:inline-block}
+.lbqr img{display:block;width:min(78vw,300px);height:auto;image-rendering:pixelated}
+#lbname{margin:14px 0 2px;font-size:17px;font-weight:700}
+.lbhint{margin:0;color:#9fb0ba;font-size:12px}
+.lbclose{position:absolute;top:14px;left:14px;background:#1b2530;color:#e9f1f5;border:0;border-radius:50%;width:38px;height:38px;font-size:16px}
+footer{color:#5f7079;font-size:11px;margin-top:14px;line-height:1.7;text-align:center}
 </style>
 </head>
 <body>
 <main>
+<div class="top">
 <img class="logo" src="https://controlroom-app.surge.sh/icons/icon-192.png" alt="غرفة التحكم بالعربي">
 <h1>غرفة التحكم بالعربي</h1>
 <p class="tag">تشوف إيه، تتصرف إزاي، تبلّغ صح.</p>
-<div class="grid">
-<a class="tile" href="https://controlroomarabic.github.io/" target="_blank" rel="noopener">
-<span class="ic" style="background:#12333d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.2-3.2A8 8 0 0 1 18.9 8zM12 4.1c.6.9 1.1 2.2 1.5 3.9h-3c.4-1.7.9-3 1.5-3.9zM4.3 14a8 8 0 0 1 0-4h2.9a18 18 0 0 0 0 4H4.3zm.8 2h2.6c.3 1.2.7 2.3 1.2 3.2A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 3.8-3.2A15.6 15.6 0 0 0 7.7 8zM12 19.9c-.6-.9-1.1-2.2-1.5-3.9h3c-.4 1.7-.9 3-1.5 3.9zM13.9 14h-3.8a16 16 0 0 1 0-4h3.8a16 16 0 0 1 0 4zm.4 5.2c.5-.9.9-2 1.2-3.2h2.6a8 8 0 0 1-3.8 3.2zM16.9 14a18 18 0 0 0 0-4h2.9a8 8 0 0 1 0 4h-2.9z"/></svg></span>
-<span class="name">الموقع</span>
-</a>
-<a class="tile" href="https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ" target="_blank" rel="noopener">
-<span class="ic" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
-<span class="name">يوتيوب</span>
-</a>
-<a class="tile" href="https://www.tiktok.com/@control.room.arab" target="_blank" rel="noopener">
-<span class="ic" style="background:#000000;border:1px solid #232f3a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
-<span class="name">تيك توك</span>
-</a>
-<a class="tile" href="https://www.linkedin.com/company/control-room-arabic" target="_blank" rel="noopener">
-<span class="ic" style="background:#0A66C2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
-<span class="name">لينكد إن</span>
-</a>
-<a class="tile" href="https://www.facebook.com/controlroomarabic" target="_blank" rel="noopener">
-<span class="ic" style="background:#1877F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span>
-<span class="name">فيسبوك</span>
-</a>
-
 </div>
-<a class="approw" href="https://github.com/controlroomarabic/controlroomarabic.github.io/releases/download/v1.0.1/6-ghorfa-controlroom.apk" rel="nofollow">
-<span class="ic" style="background:#1f9d55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg></span>
-<span class="tx"><b>تحميل التطبيق</b><small>تطبيق الأندرويد · الإصدار 1.0.1</small></span>
-<span class="apk">APK</span>
-</a>
-<footer>أضف الصفحة للشاشة الرئيسية من Safari: زر المشاركة ← إضافة إلى الشاشة الرئيسية</footer>
+<div class="row">
+<a class="go" href="https://controlroomarabic.github.io/" target="_blank" rel="noopener"><span class="ic" style="background:#12333d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.6a15.6 15.6 0 0 0-1.2-3.2A8 8 0 0 1 18.9 8zM12 4.1c.6.9 1.1 2.2 1.5 3.9h-3c.4-1.7.9-3 1.5-3.9zM4.3 14a8 8 0 0 1 0-4h2.9a18 18 0 0 0 0 4H4.3zm.8 2h2.6c.3 1.2.7 2.3 1.2 3.2A8 8 0 0 1 5.1 16zm2.6-8H5.1a8 8 0 0 1 3.8-3.2A15.6 15.6 0 0 0 7.7 8zM12 19.9c-.6-.9-1.1-2.2-1.5-3.9h3c-.4 1.7-.9 3-1.5 3.9zM13.9 14h-3.8a16 16 0 0 1 0-4h3.8a16 16 0 0 1 0 4zm.4 5.2c.5-.9.9-2 1.2-3.2h2.6a8 8 0 0 1-3.8 3.2zM16.9 14a18 18 0 0 0 0-4h2.9a8 8 0 0 1 0 4h-2.9z"/></svg></span><span class="tx"><b>الموقع</b><small>controlroomarabic.github.io</small></span></a>
+<button class="qr" type="button" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAAD4AQAAAADpqhamAAABBklEQVR42uWZyRLDMAhDNf3/f6aTGIFyyb19TsbOchJmkbDqfejv/+uM+/FM90t//eh9/Pp/tYVmVlul3wn4bQVDl/2Chf88XNiFxd83C78jfjcfFf/rB3lh8n+WyuP6+RHh/yfsXfcrAgCCP2lAUKGi+P+jEkwVvFYEfkmZ+IcQI/DPxpfWE+wOiP330tX/UQEA+D3JdaDGJxj8ZwWgsa8pEPx/GJ9p8NoEEf9Wv+MMK4kg+kcaK6RJIPxHQ/gq9VBR+l85BwFSFUj/RS6IDghH/9ejE+KAAPV/QgoKpH+2/zfZsFYAcfCHBpiooO2/qYAmEmDnP0OFi5P/wg6TBUH6h33++wXSUtLvK4V4JQAAAABJRU5ErkJggg==" data-name="الموقع" aria-label="تكبير كود الموقع"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAAD4AQAAAADpqhamAAABBklEQVR42uWZyRLDMAhDNf3/f6aTGIFyyb19TsbOchJmkbDqfejv/+uM+/FM90t//eh9/Pp/tYVmVlul3wn4bQVDl/2Chf88XNiFxd83C78jfjcfFf/rB3lh8n+WyuP6+RHh/yfsXfcrAgCCP2lAUKGi+P+jEkwVvFYEfkmZ+IcQI/DPxpfWE+wOiP330tX/UQEA+D3JdaDGJxj8ZwWgsa8pEPx/GJ9p8NoEEf9Wv+MMK4kg+kcaK6RJIPxHQ/gq9VBR+l85BwFSFUj/RS6IDghH/9ejE+KAAPV/QgoKpH+2/zfZsFYAcfCHBpiooO2/qYAmEmDnP0OFi5P/wg6TBUH6h33++wXSUtLvK4V4JQAAAABJRU5ErkJggg==" alt="QR الموقع" width="84" height="84"></button>
+</div>
+<div class="row">
+<a class="go" href="https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ" target="_blank" rel="noopener"><span class="ic" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span class="tx"><b>يوتيوب</b><small>youtube.com/@control-room-arabic</small></span></a>
+<button class="qr" type="button" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABRklEQVR42u1aQQ7DMAxC+/+fmdYGTHrY7gupVLVJT8gGbBf8vXD0N7jX5yl2Pi86eeH3+tdvApXr6YKFFzY+OR0fY3FvOO50UnxW9DghhVPxyfjxfYFVfJJlnGAYfMo/u349ruoXsCu9qIdxUP5ZRANnWJJQ+Ye7iDmwhNnp/LOSSum2kPFu8REa9kAKo/vtcH4eOka4H+2g+Dxsc7rE4sOgmnGJRqj8nJYH2Iz0Qux4/7wIaKvjyeJjfhbrcAy1uLr4TDaFrCMIqP453SCRvY7q19hCZJ0ajejWF0CUGKo0HEfH6/tkE8NQo/XX6PiQkDCaOU/7q8E6rlBHydo/ZPif7D7X/0T/eRoc9tLV95yfkmN+XJk1fmb+tQ/BLPLFR/McuvsjESs/R2uemlwwzWP5J9VrK8TQ+SkffaCtlVh9R/8f+7reYgiNe38OgyIAAAAASUVORK5CYII=" data-name="يوتيوب" aria-label="تكبير كود يوتيوب"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABRklEQVR42u1aQQ7DMAxC+/+fmdYGTHrY7gupVLVJT8gGbBf8vXD0N7jX5yl2Pi86eeH3+tdvApXr6YKFFzY+OR0fY3FvOO50UnxW9DghhVPxyfjxfYFVfJJlnGAYfMo/u349ruoXsCu9qIdxUP5ZRANnWJJQ+Ye7iDmwhNnp/LOSSum2kPFu8REa9kAKo/vtcH4eOka4H+2g+Dxsc7rE4sOgmnGJRqj8nJYH2Iz0Qux4/7wIaKvjyeJjfhbrcAy1uLr4TDaFrCMIqP453SCRvY7q19hCZJ0ajejWF0CUGKo0HEfH6/tkE8NQo/XX6PiQkDCaOU/7q8E6rlBHydo/ZPif7D7X/0T/eRoc9tLV95yfkmN+XJk1fmb+tQ/BLPLFR/McuvsjESs/R2uemlwwzWP5J9VrK8TQ+SkffaCtlVh9R/8f+7reYgiNe38OgyIAAAAASUVORK5CYII=" alt="QR يوتيوب" width="84" height="84"></button>
+</div>
+<div class="row">
+<a class="go" href="https://www.tiktok.com/@control.room.arab" target="_blank" rel="noopener"><span class="ic" style="background:#000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="tx"><b>تيك توك</b><small>tiktok.com/@control.room.arab</small></span></a>
+<button class="qr" type="button" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAAD4AQAAAADpqhamAAABCUlEQVR42uWZSwoDMQxDRe9/Z5XWHyUUum9fBkLIrOyRJdkjf1/6+/eqVec8ffvQ9/Xr79UZekXcmyoTdUuIv/cGxCLhfYuKvxFgEeN3kUDygYl/eHLjZ9V/cIDk/1XCYr7KyN6i9M8rfho+YOC/yL9IwJcTIOB/UHClA4N/995eWYsDUeq/i74j7gIQx/8ezsc+1NAU/ftsfTQQINR/CiAKOBgg6F8k37EEmO/ffk8xgGN+IPOPyP6RixYCiv4N/Ef7tjNg6J91xCwHGaj+L1Yg0wBO/38MjMOKpPlPjP9ygUnzP59+eI6k+ec1+WhZoMV/swKq/p0WaPof2Px3TaDXDXD0n/n/9wnqorwGyoYxpAAAAABJRU5ErkJggg==" data-name="تيك توك" aria-label="تكبير كود تيك توك"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAAD4AQAAAADpqhamAAABCUlEQVR42uWZSwoDMQxDRe9/Z5XWHyUUum9fBkLIrOyRJdkjf1/6+/eqVec8ffvQ9/Xr79UZekXcmyoTdUuIv/cGxCLhfYuKvxFgEeN3kUDygYl/eHLjZ9V/cIDk/1XCYr7KyN6i9M8rfho+YOC/yL9IwJcTIOB/UHClA4N/995eWYsDUeq/i74j7gIQx/8ezsc+1NAU/ftsfTQQINR/CiAKOBgg6F8k37EEmO/ffk8xgGN+IPOPyP6RixYCiv4N/Ef7tjNg6J91xCwHGaj+L1Yg0wBO/38MjMOKpPlPjP9ygUnzP59+eI6k+ec1+WhZoMV/swKq/p0WaPof2Px3TaDXDXD0n/n/9wnqorwGyoYxpAAAAABJRU5ErkJggg==" alt="QR تيك توك" width="84" height="84"></button>
+</div>
+<div class="row">
+<a class="go" href="https://www.linkedin.com/company/control-room-arabic" target="_blank" rel="noopener"><span class="ic" style="background:#0A66C2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="tx"><b>لينكد إن</b><small>linkedin.com/company/control-room-arabic</small></span></a>
+<button class="qr" type="button" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABRklEQVR42u1aQQ6DMAyL9v8/e1qb2EkP405dJlQGXCzXTlwCzyOufib2wO/Hf9bLdecTz+OtzyQohRMSGSRE687t+BRKfbau8tr4rDNQ7FlT43PyJ0+JkPGZ+pPYUKrD+pO+RR6dh/0rojv9plBIj/aw/kiixzyN/nr+BOmTVWHNYH1OjpTagNoDavX166vkh1bWyGP+0MXQhSfC/KF/SXHIJXCpmT9HhyEd2sCZP6MtRW9OjQ+lmHhMXl1fH7Jxbz0qZPzuv9SW0sOKRjB/Zph69qrmTysEa2GNANH4EKC+xoKFtP0LCuchQpUIuT+NEdDTxwoz96dKOhjPq4x2/YwWzncCwfyZ+6eHTGez4f0LynIo+Sl1dj7W5BmqpFU9Gp8WzkOWBufPHR+pD6Z4W396eMjdU7b29i/VQRjW5fwn/P3Y3/EF1s51k+/8eB8AAAAASUVORK5CYII=" data-name="لينكد إن" aria-label="تكبير كود لينكد إن"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABRklEQVR42u1aQQ6DMAyL9v8/e1qb2EkP405dJlQGXCzXTlwCzyOufib2wO/Hf9bLdecTz+OtzyQohRMSGSRE687t+BRKfbau8tr4rDNQ7FlT43PyJ0+JkPGZ+pPYUKrD+pO+RR6dh/0rojv9plBIj/aw/kiixzyN/nr+BOmTVWHNYH1OjpTagNoDavX166vkh1bWyGP+0MXQhSfC/KF/SXHIJXCpmT9HhyEd2sCZP6MtRW9OjQ+lmHhMXl1fH7Jxbz0qZPzuv9SW0sOKRjB/Zph69qrmTysEa2GNANH4EKC+xoKFtP0LCuchQpUIuT+NEdDTxwoz96dKOhjPq4x2/YwWzncCwfyZ+6eHTGez4f0LynIo+Sl1dj7W5BmqpFU9Gp8WzkOWBufPHR+pD6Z4W396eMjdU7b29i/VQRjW5fwn/P3Y3/EF1s51k+/8eB8AAAAASUVORK5CYII=" alt="QR لينكد إن" width="84" height="84"></button>
+</div>
+<div class="row">
+<a class="go" href="https://www.facebook.com/controlroomarabic" target="_blank" rel="noopener"><span class="ic" style="background:#1877F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></span><span class="tx"><b>فيسبوك</b><small>facebook.com/controlroomarabic</small></span></a>
+<button class="qr" type="button" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAAD4AQAAAADpqhamAAABCklEQVR42uWZwQ6DMAxDo/3/P3uixE64cN9ekQqUU9zYdULpfdTff6973M/XfN68+qn38evfqxGqO/AzG4nrTog/84SfVVD8nfn31jPjjx6g4pe1zyBENxHxTx7sC6P/OQn75YhgViH8t+rXmg4KFP6rHVDnQRwRgf+ScVgGAJT/3na1Cq4jkaB/w4J6ml8I/136hAOjCxT/l/rHOMQJEfLfBc+yAjIoEP3riGunPob/c/aFBnHElPPPvt8Y+FhE+b8xv7FBGP23F5iWoGD1n5YRTB+UU/83CcYHo+q/hw5WaiFW/0+7FU7h/+5/u/aNCqL2X6v9aTRI/380KNgQsfq/DztM0X/2/98vfjW+BLLRzlkAAAAASUVORK5CYII=" data-name="فيسبوك" aria-label="تكبير كود فيسبوك"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPgAAAD4AQAAAADpqhamAAABCklEQVR42uWZwQ6DMAxDo/3/P3uixE64cN9ekQqUU9zYdULpfdTff6973M/XfN68+qn38evfqxGqO/AzG4nrTog/84SfVVD8nfn31jPjjx6g4pe1zyBENxHxTx7sC6P/OQn75YhgViH8t+rXmg4KFP6rHVDnQRwRgf+ScVgGAJT/3na1Cq4jkaB/w4J6ml8I/136hAOjCxT/l/rHOMQJEfLfBc+yAjIoEP3riGunPob/c/aFBnHElPPPvt8Y+FhE+b8xv7FBGP23F5iWoGD1n5YRTB+UU/83CcYHo+q/hw5WaiFW/0+7FU7h/+5/u/aNCqL2X6v9aTRI/380KNgQsfq/DztM0X/2/98vfjW+BLLRzlkAAAAASUVORK5CYII=" alt="QR فيسبوك" width="84" height="84"></button>
+</div>
+<div class="row">
+<a class="go" href="https://github.com/controlroomarabic/controlroomarabic.github.io/releases/download/v1.0.1/6-ghorfa-controlroom.apk" target="_blank" rel="noopener"><span class="ic" style="background:#1f9d55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm-5 20a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM17 17H7V5h10v12z"/></svg></span><span class="tx"><b>التطبيق</b><small>تحميل APK · الإصدار 1.0.1</small></span></a>
+<button class="qr" type="button" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVgAAAFYAQAAAAA+F9ntAAACDElEQVR42u2bwU4DQQxDI/7/n0PV2djOIqQq2d68hbItw+UReRxnGvn5FV47WBvnOrfvv72+4/zkip/4/PLaohb1Pzkg6xaIucLMZnxBuYo1z9f1BlaY2YavqMopY9I23yf4Qi7elRsZeDbfR/S37kp4w/r7BF/W8X8P+4cFX1Hd7C/ab1+Xmc3qFztaEjk8saA3s+n+ltjRtLloLiLMd6gPARsGyxApNQ2dMLPx/paJjqLEt+o40NCZ2XB/gxmLYDcXlIzrycymfGkUtFOGA75UxMym/oEcqcBMIUo7zGzqf4GZmltqHOXVXL9j/6B3CCfhjZEpm9nQP6CG2QwLedSymY31N+6+TNP2gm9ms/4tGUqG1ix6u2uZmQ35atliQqQxsP3DNt/hrC1u2QPDHjOb5zvsK3RwAVPh/GyV76gI/x3Dpflu97eAXYgeTmrwY2ZTvtIMNwshp0/szxb9Mf3D3UsEu2fzXehDn1+oJ0a/bL5T/yAZL4/xtBGn+7dt/5bkSEche575zvMdzSM1C+Z+Z74rfdCxEBxFVwrz3egvxm8hR1Vbum7/u/JnmXfRYLhT+mxmY/2VczxUXcjD5THMbNy/KUieWQ3pPKwPi/xMUnaZvrFXPlJsZiu+CHS6LcZ75rus37wd85PZm/OHJ/S3zeKyDYncH6/9Q2JWoYcihLOZbfyvP5P5jbW/j1xiMz6JpxEAAAAASUVORK5CYII=" data-name="التطبيق" aria-label="تكبير كود التطبيق"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVgAAAFYAQAAAAA+F9ntAAACDElEQVR42u2bwU4DQQxDI/7/n0PV2djOIqQq2d68hbItw+UReRxnGvn5FV47WBvnOrfvv72+4/zkip/4/PLaohb1Pzkg6xaIucLMZnxBuYo1z9f1BlaY2YavqMopY9I23yf4Qi7elRsZeDbfR/S37kp4w/r7BF/W8X8P+4cFX1Hd7C/ab1+Xmc3qFztaEjk8saA3s+n+ltjRtLloLiLMd6gPARsGyxApNQ2dMLPx/paJjqLEt+o40NCZ2XB/gxmLYDcXlIzrycymfGkUtFOGA75UxMym/oEcqcBMIUo7zGzqf4GZmltqHOXVXL9j/6B3CCfhjZEpm9nQP6CG2QwLedSymY31N+6+TNP2gm9ms/4tGUqG1ix6u2uZmQ35atliQqQxsP3DNt/hrC1u2QPDHjOb5zvsK3RwAVPh/GyV76gI/x3Dpflu97eAXYgeTmrwY2ZTvtIMNwshp0/szxb9Mf3D3UsEu2fzXehDn1+oJ0a/bL5T/yAZL4/xtBGn+7dt/5bkSEche575zvMdzSM1C+Z+Z74rfdCxEBxFVwrz3egvxm8hR1Vbum7/u/JnmXfRYLhT+mxmY/2VczxUXcjD5THMbNy/KUieWQ3pPKwPi/xMUnaZvrFXPlJsZiu+CHS6LcZ75rus37wd85PZm/OHJ/S3zeKyDYncH6/9Q2JWoYcihLOZbfyvP5P5jbW/j1xiMz6JpxEAAAAASUVORK5CYII=" alt="QR التطبيق" width="84" height="84"></button>
+</div>
+<footer>امسح الكود بكاميرا الموبايل، أو دوس على الصف نفسه.<br>أضف الصفحة للشاشة الرئيسية من Safari: زر المشاركة ← إضافة إلى الشاشة الرئيسية</footer>
+<div class="lb" id="lb" hidden>
+<button class="lbclose" type="button" aria-label="إغلاق">✕</button>
+<div class="lbin"><div class="lbqr"><img id="lbimg" alt="QR" width="300" height="300"></div><p id="lbname"></p><p class="lbhint">امسح الكود بكاميرا موبايل تاني</p></div>
+</div>
+<script>
+(function(){
+var lb=document.getElementById('lb'), img=document.getElementById('lbimg'), nm=document.getElementById('lbname');
+document.querySelectorAll('button.qr').forEach(function(b){
+  b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation();
+    img.src=b.getAttribute('data-src'); nm.textContent=b.getAttribute('data-name'); lb.hidden=false; });
+});
+lb.addEventListener('click',function(){ lb.hidden=true; img.removeAttribute('src'); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.hidden=true; });
+})();
+</script>
 </main>
 </body>
 </html>
