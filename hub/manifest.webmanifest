@@ -9,7 +9,7 @@
   "background_color": "#05080a",
   "theme_color": "#05080a",
   "icons": [
-    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "https://controlroom-app.surge.sh/icons/icon-192.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "https://controlroom-app.surge.sh/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
