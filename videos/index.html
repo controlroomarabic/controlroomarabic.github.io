@@ -1,5 +1,15 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<html lang="ar" dir="rtl"><head>
+<script>
+(function(){try{
+  var real=location.pathname+location.search+location.hash;
+  if(location.pathname!=='/'){
+    history.replaceState(null,'','/');
+    window.addEventListener('load',function(){try{history.replaceState(null,'',real);}catch(e){}});
+  }
+}catch(e){}})();
+</script>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>غرفة التحكم بالعربي</title>
 <meta name="description" content="قناة تدريب بالعربي لمشغّلي الكاميرات وغرف المراقبة: شرح بسيط لشغل الشيفت والكاميرات والبلاغات والإنذارات."/>
 <meta name="theme-color" content="#05080a"/>
