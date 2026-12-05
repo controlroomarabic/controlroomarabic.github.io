@@ -170,7 +170,10 @@ jump();window.addEventListener("hashchange",jump);
       else if(r&&pos==="before")r.parentNode.insertBefore(a,r);
       else n.appendChild(a);
     });
-    Array.prototype.forEach.call(n.querySelectorAll("a"),function(l,i){var m=l.querySelector("small");if(m)m.textContent=("0"+(i+1)).slice(-2)});
+    if(n.getAttribute("data-crs-num")!=="1"){
+      Array.prototype.forEach.call(n.querySelectorAll("a"),function(l,i){var m=l.querySelector("small");if(m){var v=("0"+(i+1)).slice(-2);if(m.textContent!==v)m.textContent=v}});
+      n.setAttribute("data-crs-num","1");
+    }
   }
 
   function init(){
@@ -199,7 +202,9 @@ jump();window.addEventListener("hashchange",jump);
     setTimeout(function(){go(v)},30);
   },true);
   window.addEventListener("hashchange",route);
-  new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
+  var mo=new MutationObserver(function(){init()});
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+  setTimeout(function(){mo.disconnect()},20000);
   init();
   route();
 })();
