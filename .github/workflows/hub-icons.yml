@@ -17,9 +17,9 @@ jobs:
         run: |
           set -e
           base64 -d hub/icon-512.b64 > hub/icon-512.png
-          convert hub/icon-512.png -resize 192x192 hub/icon-192.png
-          convert hub/icon-512.png -resize 180x180 hub/apple-touch-icon.png
-          file hub/icon-512.png hub/icon-192.png hub/apple-touch-icon.png
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          python3 -c "from PIL import Image; im=Image.open('hub/icon-512.png').convert('RGB'); im.resize((192,192), Image.LANCZOS).save('hub/icon-192.png'); im.resize((180,180), Image.LANCZOS).save('hub/apple-touch-icon.png')"
+          ls -l hub/icon-512.png hub/icon-192.png hub/apple-touch-icon.png
       - name: Commit icons
         run: |
           git config user.name "hub-icons-bot"
