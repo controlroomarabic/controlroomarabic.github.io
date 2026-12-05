@@ -1,7 +1,7 @@
 (function(){
 var T=["دور المشغّل في مراقبة العمل", "صلاحية إيقاف العمل", "تقرير الحوادث", "حقوق العاملين وواجب الرعاية", "الإضاءة", "مكان الكاميرات", "خريطة التغطية", "التتبع من كاميرا لكاميرا", "تأمين المساحات المفتوحة", "البوابات وقت الذروة", "التنبيهات الكاذبة والطوارئ", "لغة الجسد والسلوك المشبوه", "دوم وبوليت ومتحركة", "الشفت في غرفة التحكم", "المشغّل: دوره والمطلوب منه", "الفوكس والكشف", "تقرير الحادث وسرعة البلاغ", "تسليم الشفت", "الإشراف وإدارة غرفة التحكم", "من المخالفة للتقرير", "الفرق بين الشاشة والواقع"];
 var BASE="https://crs-episodes-pdf.surge.sh/episode-";
-var L=[["يوتيوب","https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ"],["تيك توك","https://www.tiktok.com/@control.room.arab"],["لينكد إن","https://www.linkedin.com/company/control-room-arabic"]];
+var L=[["يوتيوب","https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ"]];
 var KEY="crs-pdf-ok";
 function ok(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
@@ -9,10 +9,10 @@ function build(){
   var w=el("div",{id:"pdf"});w.style.cssText="margin:28px 0 8px;text-align:center";var tg=el("button",{type:"button","aria-expanded":"false","aria-controls":"pdf-panel"},"تحميل");tg.style.cssText="background:none;border:0;color:var(--crs-dim);font:600 13px CrsCairo,sans-serif;cursor:pointer;padding:6px 14px;text-decoration:underline;text-underline-offset:4px";w.appendChild(tg);var s=el("section",{"class":"crs-sec",id:"pdf-panel"});s.style.cssText="display:none;text-align:start;margin-top:12px";w.appendChild(s);window.__crsPdfOpen=function(){s.style.display="block";tg.setAttribute("aria-expanded","true")};tg.addEventListener("click",function(){var o=s.style.display!=="none";s.style.display=o?"none":"block";tg.setAttribute("aria-expanded",o?"false":"true")});
   s.appendChild(el("p",{"class":"crs-label"},"تحميل مجاني"));
   s.appendChild(el("h2",null,"تحميل الحلقات PDF"));
-  var p=el("p",{"class":"crs-p"},"كل حلقات القناة متاحة كعروض PDF مفصّلة تقدر تحمّلها وتذاكرها في أي وقت. التحميل مجاني، وكل اللي عليك إنك تتابع القناة على المنصات دي.");
+  var p=el("p",{"class":"crs-p"},"كل حلقات القناة متاحة كعروض PDF مفصّلة تقدر تحمّلها وتذاكرها في أي وقت. التحميل مجاني، وكل اللي عليك إنك تتابع القناة على يوتيوب.");
   p.style.marginTop="8px";s.appendChild(p);
   var gate=el("div");gate.style.cssText="background:var(--crs-panel);border:1px solid var(--crs-line);border-radius:6px;padding:16px 20px;margin:14px 0";
-  var g1=el("p",{"class":"crs-p"},"الأول اضغط على كل زر واشترك، وبعدها علّم على اشتركت:");g1.style.marginBottom="12px";gate.appendChild(g1);
+  var g1=el("p",{"class":"crs-p"},"الأول اضغط على الزر واشترك في القناة على يوتيوب، وبعدها علّم على اشتركت:");g1.style.marginBottom="12px";gate.appendChild(g1);
   var row=el("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:10px";
   var seen={};var cb=el("input",{type:"checkbox"});cb.disabled=true;var go=el("button",{type:"button","class":"crs-btn crs-btn-primary"},"افتح التحميل");go.disabled=true;go.style.marginTop="12px";
   function upd(){var all=L.every(function(x){return seen[x[0]]});cb.disabled=!all;lab.style.opacity=all?1:.5;lab.style.cursor=all?"pointer":"not-allowed";if(!all)cb.checked=false;go.disabled=!(all&&cb.checked)}
