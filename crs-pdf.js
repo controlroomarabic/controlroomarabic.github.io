@@ -62,7 +62,7 @@ function build(){
   var bd=el("span",null,"تدريب بالعربي");bd.style.cssText="display:inline-block;background:#ffb547;color:#05080a;font:800 12px CrsCairo,sans-serif;padding:4px 10px;border-radius:999px";
   s.appendChild(bd);
   var h2=el("h2",null,"فيديوهات قصيرة");h2.style.marginTop="10px";s.appendChild(h2);
-  var p=el("p",{"class":"crs-p"},"تشوف إيه، تبلّغ إزاي، وتتصرف صح.");p.style.marginTop="8px";s.appendChild(p);
+  var p=el("p",{"class":"crs-p"},"تشوف إيه، تتصرف إزاي، تبلّغ صح.");p.style.marginTop="8px";s.appendChild(p);
   var g=el("div");g.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px";
   C.forEach(function(c){var d=el("div");d.style.cssText="background:var(--crs-panel);border:1px solid var(--crs-line);border-radius:6px;overflow:hidden";
     var v=el("video",{controls:"",playsinline:"",preload:"none",poster:H+c[0]+".jpg",src:H+c[0]+".mp4"});v.style.cssText="display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover";
