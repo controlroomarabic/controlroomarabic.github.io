@@ -16,6 +16,8 @@ a.btn:hover{background:#25b463}
 h2{font-size:15px;color:#c8d4db;margin:30px 0 10px;font-weight:600}
 ol{margin:0;padding:0 20px 0 0;text-align:right;color:#8ea1ac;font-size:14px;line-height:2}
 footer{color:#5f7079;font-size:12px;margin-top:26px}
+p.dl{margin:12px 0 0;font-size:14px;color:#8ea1ac}
+p.dl b{color:#dfeaf0;font-weight:700}
 </style>
 </head>
 <body>
@@ -24,7 +26,8 @@ footer{color:#5f7079;font-size:12px;margin-top:26px}
 <h1>تطبيق غرفة التحكم بالعربي</h1>
 <p style="color:#e9f1f5;font-weight:700;font-size:17px;margin:0 0 10px">تشوف إيه، تبلّغ إزاي، وتتصرف صح.</p>
 <p>الحلقات والملفات والشورتس في تطبيق واحد على الأندرويد.</p>
-<a class="btn" href="https://drive.usercontent.google.com/download?id=1RR2yarbNlE8wMFogq7MBQnEYF-hU8xz8&amp;export=download&amp;confirm=t" rel="nofollow">تحميل التطبيق</a>
+<a class="btn" href="https://github.com/controlroomarabic/controlroomarabic.github.io/releases/download/v1.0.1/6-ghorfa-controlroom.apk" rel="nofollow">تحميل التطبيق</a>
+<p class="dl" id="dl-line" hidden>عدد التحميلات <b id="dl-count">0</b></p>
 <h2>طريقة التثبيت</h2>
 <ol>
 <li>افتح الملف بعد التحميل، ولو ظهر تحذير اختار "السماح" أو "تثبيت".</li>
@@ -32,5 +35,24 @@ footer{color:#5f7079;font-size:12px;margin-top:26px}
 </ol>
 <footer>الإصدار 1.0.1 · أندرويد 7 وأحدث</footer>
 </main>
+<script>
+(function(){
+  fetch('https://api.github.com/repos/controlroomarabic/controlroomarabic.github.io/releases')
+    .then(function(r){return r.json();})
+    .then(function(list){
+      var n=0, found=false;
+      (list||[]).forEach(function(rel){
+        (rel.assets||[]).forEach(function(a){
+          if(/\.apk$/i.test(a.name||'')){ n += (a.download_count||0); found=true; }
+        });
+      });
+      if(found){
+        document.getElementById('dl-count').textContent = n;
+        document.getElementById('dl-line').hidden = false;
+      }
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
