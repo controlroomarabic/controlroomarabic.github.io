@@ -52,3 +52,33 @@ new MutationObserver(nav).observe(document.documentElement,{childList:true,subtr
 (function(){function o(){if(location.hash==="#pdf"&&window.__crsPdfOpen){window.__crsPdfOpen();var t=document.getElementById("pdf");if(t)t.scrollIntoView({block:"start"});return true}return false}var n=0,i=setInterval(function(){if(o()||++n>40)clearInterval(i)},250);window.addEventListener("hashchange",o)})();
 
 (function(){function N(){var x=/^#pdf-(\d{1,2})$/.exec(location.hash);if(!x)return null;var n=+x[1];return n>=1&&n<=21?("0"+n).slice(-2):null}var done=false;function ok(){try{return localStorage.getItem("crs-pdf-ok")==="1"}catch(e){return false}}function dl(n){var a=document.createElement("a");a.href="https://crs-episodes-pdf.surge.sh/episode-"+n+".pdf";a.target="_blank";a.rel="noopener";a.download="episode-"+n+".pdf";document.body.appendChild(a);a.click();a.remove()}function open(){var n=N();if(!n||!window.__crsPdfOpen)return false;window.__crsPdfOpen();var t=document.getElementById("pdf");if(t)t.scrollIntoView({block:"start"});if(ok()&&!done){done=true;dl(n)}return true}var k=0,iv=setInterval(function(){if(!N()||open()||++k>40)clearInterval(iv)},250);window.addEventListener("hashchange",function(){done=false;open()});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||b.textContent.trim()!=="افتح التحميل")return;setTimeout(function(){var n=N();if(n&&ok()&&!done){done=true;dl(n)}},300)})})();
+
+(function(){
+var H="https://crs-shorts.surge.sh/";
+var C=[["01-classify-the-alarm","قبل ما تتحرك من مكانك، صنّف الإنذار."],["02-when-observation-is-suspicion","إمتى الملاحظة تبقى اشتباه؟"],["03-monitoring-not-inspection","المراقبة مش تفتيش. ما نظلمش حد."],["04-one-sentence-into-action","جملة واحدة بتحوّل ملاحظتك لإجراء."],["05-alarm-is-line-and-time","الإنذار مش صوت، الإنذار خط وزمن."]];
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
+function build(){
+  var s=el("section",{"class":"crs-sec",id:"shorts"});s.style.cssText="margin:28px 0 8px";
+  var bd=el("span",null,"تدريب بالعربي");bd.style.cssText="display:inline-block;background:#ffb547;color:#05080a;font:800 12px CrsCairo,sans-serif;padding:4px 10px;border-radius:999px";
+  s.appendChild(bd);
+  var h2=el("h2",null,"فيديوهات قصيرة");h2.style.marginTop="10px";s.appendChild(h2);
+  var p=el("p",{"class":"crs-p"},"تشوف إيه، تبلّغ إزاي، وتتصرف صح.");p.style.marginTop="8px";s.appendChild(p);
+  var g=el("div");g.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px";
+  C.forEach(function(c){var d=el("div");d.style.cssText="background:var(--crs-panel);border:1px solid var(--crs-line);border-radius:6px;overflow:hidden";
+    var v=el("video",{controls:"",playsinline:"",preload:"none",poster:H+c[0]+".jpg",src:H+c[0]+".mp4"});v.style.cssText="display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover";
+    var t=el("div",null,c[1]);t.style.cssText="padding:10px 12px;font-weight:600;font-size:14px;line-height:1.6";
+    d.appendChild(v);d.appendChild(t);g.appendChild(d)});
+  g.addEventListener("play",function(e){Array.prototype.forEach.call(g.querySelectorAll("video"),function(x){if(x!==e.target)x.pause()})},true);
+  s.appendChild(g);return s}
+function place(){if(document.getElementById("shorts"))return;var a=document.getElementById("contact");if(a&&a.parentNode)a.parentNode.insertBefore(build(),a)}
+new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});place();
+function nav(){var n=document.querySelector('nav[aria-label="التنقل"]');if(!n||n.querySelector('a[href="#shorts"]'))return;
+  var ref=n.querySelector('a[href="#episodes"]');if(!ref)return;
+  var a=document.createElement("a");a.setAttribute("href","#shorts");var sm=document.createElement("small");a.appendChild(sm);a.appendChild(document.createTextNode("فيديوهات قصيرة"));
+  a.addEventListener("click",function(e){e.preventDefault();var x=document.querySelector(".crs-drawer-x");if(x)x.click();setTimeout(function(){var t=document.getElementById("shorts");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})},260)});
+  ref.parentNode.insertBefore(a,ref.nextSibling);
+  Array.prototype.forEach.call(n.querySelectorAll("a"),function(l,i){var m=l.querySelector("small");if(m)m.textContent=("0"+(i+1)).slice(-2)})}
+new MutationObserver(nav).observe(document.documentElement,{childList:true,subtree:true});nav();
+function jump(){if(location.hash!=="#shorts")return;var k=0,iv=setInterval(function(){var t=document.getElementById("shorts");if(t){t.scrollIntoView({block:"start"});clearInterval(iv)}else if(++k>40)clearInterval(iv)},250)}
+jump();window.addEventListener("hashchange",jump);
+})();
