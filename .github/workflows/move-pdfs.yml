@@ -1,0 +1,26 @@
+name: move-pdfs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy episode PDFs from the old host
+        run: |
+          set -e
+          mkdir -p episodes-pdf
+          for i in $(seq -w 1 21); do
+            curl -fsSL -o episodes-pdf/episode-$i.pdf https://crs-episodes-pdf.surge.sh/episode-$i.pdf
+            head -c 4 episodes-pdf/episode-$i.pdf | grep -q '%PDF'
+          done
+          ls -l episodes-pdf
+      - name: Commit PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes-pdf
+          git commit -m "Add episode PDFs (01-21) to episodes-pdf/"
+          git push
