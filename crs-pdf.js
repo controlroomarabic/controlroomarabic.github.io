@@ -82,3 +82,41 @@ new MutationObserver(nav).observe(document.documentElement,{childList:true,subtr
 function jump(){if(location.hash!=="#shorts")return;var k=0,iv=setInterval(function(){var t=document.getElementById("shorts");if(t){t.scrollIntoView({block:"start"});clearInterval(iv)}else if(++k>40)clearInterval(iv)},250)}
 jump();window.addEventListener("hashchange",jump);
 })();
+
+
+(function(){
+  var items=[
+    {title:"إمتى الملاحظة تبقى اشتباه؟",youtube:"https://www.youtube.com/shorts/BYx3bEaMiQE",linkedin:"https://www.linkedin.com/feed/update/urn:li:activity:7535210941429460992/"},
+    {title:"المراقبة مش تفتيش. ما نظلمش حد.",youtube:"https://www.youtube.com/shorts/NLH2SAKIQfk",linkedin:"https://www.linkedin.com/feed/update/urn:li:ugcPost:7534740717819187201/"},
+    {title:"جملة واحدة بتحوّل ملاحظتك لإجراء.",youtube:"https://www.youtube.com/shorts/3T3dwzWfTew",linkedin:"https://www.linkedin.com/feed/update/urn:li:ugcPost:7535429391800119296/"}
+  ];
+  function addLinks(){
+    var section=document.getElementById("shorts");
+    if(!section)return false;
+    var grid=Array.from(section.querySelectorAll("div")).find(function(node){return node.style.display==="grid";});
+    if(!grid)return false;
+    var cards=Array.from(grid.children);
+    items.forEach(function(item){
+      var card=cards.find(function(node){return node.textContent.indexOf(item.title)!==-1;});
+      if(!card||card.querySelector("[data-shorts-platform-links]"))return;
+      var row=document.createElement("div");
+      row.setAttribute("data-shorts-platform-links","");
+      row.setAttribute("dir","rtl");
+      row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px";
+      [["يوتيوب",item.youtube],["لينكد إن",item.linkedin]].forEach(function(link){
+        var a=document.createElement("a");
+        a.textContent=link[0];
+        a.href=link[1];
+        a.target="_blank";
+        a.rel="noopener";
+        a.style.cssText="display:inline-block;padding:4px 8px;border:1px solid var(--crs-line);border-radius:4px;color:var(--crs-cyan);text-decoration:none;font-size:12px;line-height:1.5";
+        row.appendChild(a);
+      });
+      card.appendChild(row);
+    });
+    return items.every(function(item){return cards.some(function(card){return card.textContent.indexOf(item.title)!==-1&&card.querySelector("[data-shorts-platform-links]")})});
+  }
+  if(addLinks())return;
+  var observer=new MutationObserver(function(){if(addLinks())observer.disconnect()});
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
