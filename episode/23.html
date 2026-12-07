@@ -31,4 +31,29 @@
 <li><a href="https://www.linkedin.com/company/control-room-arabic" style="color:#7fd1c4">لينكدإن</a></li>
 <li><a href="https://www.tiktok.com/@control.room.arab" style="color:#7fd1c4">تيك توك</a></li>
 </ul>
-</main></div></body></html>
+</main></div><script>
+(function(){
+  var done=false;
+  function fb(){
+    if(done)return;
+    var root=document.getElementById("root");
+    if(!root)return;
+    if(root.querySelector(".crs"))return; /* the site app rendered normally */
+    done=true;
+    root.innerHTML='<div class="crs" dir="rtl" lang="ar"><div class="crs-pg">'
+     +'<nav class="crs-pg-nav"><a class="crs-btn" href="/">← رجوع للحيطة</a>'
+     +'<span class="crs-pg-cam"><span class="crs-rec" aria-hidden="true"></span> الفرق بين الشاشة والواقع</span></nav>'
+     +'<a class="crs-big-screen crs-pg-screen" href="https://www.youtube.com/watch?v=0SjYzYL_K3s" target="_blank" rel="noopener noreferrer" aria-label="شغّل الحلقة على يوتيوب">'
+     +'<img src="/t_0SjYzYL_K3s.jpg" alt="" width="640" height="360"><span class="crs-play-ic" aria-hidden="true"></span></a>'
+     +'<p class="crs-label">الفرق بين الشاشة والواقع · 6:08 دقيقة</p>'
+     +'<h1 class="crs-pg-h1">الفرق بين الشاشة والواقع: حادثة ولا شبه حادث؟ وإزاي مراقب الكاميرات يصنّفها</h1>'
+     +'<p class="crs-pg-intro">الحلقة متاحة على يوتيوب: إزاي مراقب الكاميرات يفرّق بين حادثة وشبه حادث ويصنّفها.</p>'
+     +'<div class="crs-actions"><a class="crs-btn crs-btn-primary" href="https://www.youtube.com/watch?v=0SjYzYL_K3s" target="_blank" rel="noopener noreferrer">شغّل على يوتيوب ←</a>'
+     +'<a class="crs-btn" href="/">الرئيسية</a></div>'
+     +'</div></div>';
+  }
+  setTimeout(fb,1500);
+  window.addEventListener("load",function(){setTimeout(fb,1200)});
+})();
+</script>
+</body></html>
