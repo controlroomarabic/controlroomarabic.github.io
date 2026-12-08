@@ -1,0 +1,50 @@
+name: episode fallback loader
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ep-fallback.yml'
+      - 'crs-ep-fallback.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the fallback script to every page shell
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob
+          tag = '<script defer src="/crs-ep-fallback.js"></script>'
+          files = ['index.html', '404.html'] + sorted(glob.glob('episode/*.html'))
+          changed = []
+          for f in files:
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except FileNotFoundError:
+                  continue
+              if 'crs-ep-fallback.js' in s:
+                  continue
+              if '</head>' not in s:
+                  print('skip, no head:', f)
+                  continue
+              s = s.replace('</head>', tag + '\n</head>', 1)
+              open(f, 'w', encoding='utf-8').write(s)
+              changed.append(f)
+          print('changed', len(changed))
+          print(changed[:30])
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "Load the episode fallback script on every page shell"
+          git push
