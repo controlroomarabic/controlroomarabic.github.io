@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبر نفسك — غرفة التحكم بالعربي</title>
+<meta name="description" content="سلسلة اختبر نفسك: خمسة فيديوهات قصيرة كل يوم، كل فيديو ثلاثة أسئلة من شغل غرفة التحكم والمراقبة. تشوف الموقف، تقرر إيه اللي تعمله، وتعرف الإجابة الصح في آخر الفيديو.">
+<link rel="canonical" href="https://controlroomarabic.github.io/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="غرفة التحكم بالعربي">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="اختبر نفسك — غرفة التحكم بالعربي">
+<meta property="og:description" content="خمسة فيديوهات قصيرة كل يوم، كل فيديو ثلاثة أسئلة من شغل غرفة التحكم والمراقبة.">
+<meta property="og:url" content="https://controlroomarabic.github.io/quiz/">
+<meta property="og:image" content="https://controlroomarabic.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اختبر نفسك — غرفة التحكم بالعربي">
+<meta name="twitter:description" content="خمسة فيديوهات قصيرة كل يوم، كل فيديو ثلاثة أسئلة من شغل غرفة التحكم والمراقبة.">
+<meta name="twitter:image" content="https://controlroomarabic.github.io/og.jpg">
+<meta name="theme-color" content="#05080a">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+@font-face{font-family:CrsCairo;src:url(/Cairo-400-BTFrlSkf.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:CrsCairo;src:url(/Cairo-600-B1JCvhpj.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:CrsCairo;src:url(/Cairo-800-Dd_kswA9.woff) format("woff");font-weight:800;font-display:swap}
+:root{--bg:#05080a;--navy:#0a1622;--navy2:#0b1a28;--line:#1a2a36;--ink:#e8f1f2;--dim:#8fa5aa;--gold:#ffb547;--gold2:#fbbf24;--cyan:#4fd8e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:CrsCairo,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(5,8,10,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.brand img{width:30px;height:30px;border-radius:8px}
+.back{font-size:13px;font-weight:600;color:var(--cyan);border:1px solid rgba(79,216,232,.35);background:rgba(79,216,232,.08);border-radius:99px;padding:5px 14px}
+main{max-width:900px;margin:0 auto;padding:26px 18px 10px}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#12283a 0%,var(--navy) 45%,#060f18 100%);border:1px solid var(--line);border-radius:20px;padding:26px 22px 24px;margin-bottom:26px}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--gold);border:1px solid rgba(255,181,71,.45);background:rgba(255,181,71,.08);border-radius:99px;padding:3px 13px;margin-bottom:14px}
+h1{font-size:38px;font-weight:800;line-height:1.2;margin:0 0 10px;letter-spacing:0}
+.lede{font-size:19px;font-weight:600;color:#dfeaee;margin:0 0 14px;line-height:1.55}
+.p{font-size:15.5px;color:var(--dim);margin:0 0 16px;line-height:1.95;max-width:640px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:12.5px;font-weight:600;color:var(--gold);background:rgba(255,181,71,.09);border:1px solid rgba(255,181,71,.28);border-radius:99px;padding:4px 12px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.sech h2{font-size:17px;font-weight:800;margin:0}
+.sech em{font-style:normal;font-size:12.5px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:0 0 26px}
+.card{margin:0;background:var(--navy2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;display:block;width:100%;padding:0;border:0;background:#071018;aspect-ratio:9/16;overflow:hidden;cursor:pointer}
+.ph .v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#071018}
+.ph .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(5,8,10,.72),rgba(5,8,10,.15));transition:opacity .2s}
+.ph .play i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--gold);box-shadow:0 6px 24px rgba(255,181,71,.35)}
+.ph .play svg{width:24px;height:24px;fill:#1a1200;margin-inline-start:3px}
+.ph.playing .play{opacity:0;pointer-events:none}
+.num{position:absolute;top:10px;inset-inline-start:10px;font-size:11.5px;font-weight:800;color:#1a1200;background:var(--gold);border-radius:7px;padding:1px 8px;line-height:20px}
+.cap{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;min-height:60px}
+.cap b{font-size:13.5px;font-weight:700;line-height:1.45}
+.cap small{font-size:11.5px;color:var(--dim)}
+.card.soon .ph{background:linear-gradient(160deg,#0c1a26,#071019);border-bottom:1px dashed rgba(255,181,71,.22)}
+.card.soon .ph .ph-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px}
+.card.soon .ph .ph-in b{font-size:30px;font-weight:800;color:rgba(255,181,71,.5);line-height:1}
+.card.soon .ph .ph-in span{font-size:12px;font-weight:600;color:#6f8489}
+.card.soon .cap b{color:#b9c8ce}
+.note{border:1px solid var(--line);background:#08131c;border-radius:16px;padding:16px 18px;font-size:14px;color:var(--dim);line-height:1.9;margin:0 0 26px}
+.note b{color:var(--ink);font-weight:700}
+footer{border-top:1px solid var(--line);padding:22px 18px 34px;text-align:center;font-size:13px;color:#6f8489}
+footer a{color:var(--cyan);font-weight:600}
+@media (max-width:420px){h1{font-size:31px}.lede{font-size:17px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}main{padding:20px 14px 6px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/favicon.svg" alt=""><span>غرفة التحكم بالعربي</span></a>
+  <a class="back" href="/">الموقع</a>
+</header>
+<main>
+  <section class="hero">
+    <span class="badge">سلسلة جديدة</span>
+    <h1>اختبر نفسك</h1>
+    <p class="lede">خمسة فيديوهات كل يوم، كل فيديو ثلاثة أسئلة من شغل غرفة التحكم والمراقبة.</p>
+    <p class="p">السلسلة دي مش شرح، دي تمرين. الموقف بيتعرض في نص دقيقة، وإنت اللي تقرر: تعمل إيه الأول، وتبلّغ مين، وإيه اللي يتكتب في التقرير. الإجابة بتظهر في آخر الفيديو مع السبب، عشان تعرف إنت صح فين وغلط فين.</p>
+    <div class="chips"><span>5 فيديوهات يوميًا</span><span>3 أسئلة في الفيديو</span><span>أقل من دقيقة</span></div>
+  </section>
+
+  <div class="sech"><h2>فيديوهات السلسلة</h2><em id="cnt">١ فيديو</em></div>
+  <section class="grid" id="grid">
+    <article class="card live">
+      <button class="ph" type="button" aria-label="تشغيل الإعلان التشويقي">
+        <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/poster.jpg" data-src="https://crs-quiz.surge.sh/trailer.mp4"></video>
+        <span class="num">01</span>
+        <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+      </button>
+      <div class="cap"><b>الإعلان التشويقي</b><small>شكل السلسلة في نص دقيقة</small></div>
+    </article>
+    <article class="card soon"><div class="ph"><div class="ph-in"><b>02</b><span>قريبًا</span></div></div><div class="cap"><b>سؤال الشيفت</b><small>3 أسئلة</small></div></article>
+    <article class="card soon"><div class="ph"><div class="ph-in"><b>03</b><span>قريبًا</span></div></div><div class="cap"><b>الكاميرا المقطوعة</b><small>3 أسئلة</small></div></article>
+    <article class="card soon"><div class="ph"><div class="ph-in"><b>04</b><span>قريبًا</span></div></div><div class="cap"><b>البلاغ الأول</b><small>3 أسئلة</small></div></article>
+    <article class="card soon"><div class="ph"><div class="ph-in"><b>05</b><span>قريبًا</span></div></div><div class="cap"><b>التقرير اللي ينفع دليل</b><small>3 أسئلة</small></div></article>
+    <article class="card soon"><div class="ph"><div class="ph-in"><b>06</b><span>قريبًا</span></div></div><div class="cap"><b>تسليم الشيفت</b><small>3 أسئلة</small></div></article>
+  </section>
+
+  <section class="note">
+    <b>إزاي تشوف السلسلة؟</b> الفيديو بيشتغل هنا في الصفحة، ولو حبيت تشغله على يوتيوب في اللينك اللي تحت كل فيديو. فيديوهات السلسلة رأسية (9:16) عشان تتشاف من الموبايل على طول.
+  </section>
+</main>
+<footer>
+  <p><a href="/">كل الحلقات على الموقع</a> · <a href="https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ">القناة على يوتيوب</a> · <a href="/links/">كل اللينكات</a></p>
+</footer>
+<script>
+(function(){
+  var cards=document.querySelectorAll(".card.live .ph");
+  Array.prototype.forEach.call(cards,function(btn){
+    var v=btn.querySelector("video");
+    btn.addEventListener("click",function(){
+      if(btn.dataset.yt){
+        var id=btn.dataset.yt, f=document.createElement("iframe");
+        f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1";
+        f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true;
+        f.setAttribute("style","position:absolute;inset:0;width:100%;height:100%;border:0");
+        v.style.display="none"; btn.appendChild(f); btn.classList.add("playing"); return;
+      }
+      if(!v.getAttribute("src")&&v.dataset.src)v.setAttribute("src",v.dataset.src);
+      v.controls=true;
+      var p=v.play();
+      if(p&&p.catch)p.catch(function(){});
+      btn.classList.add("playing");
+    });
+    v.addEventListener("pause",function(){if(v.currentTime>0&&!v.ended)return;});
+    v.addEventListener("ended",function(){btn.classList.remove("playing");v.controls=false;});
+  });
+  var n=document.querySelectorAll(".card").length, live=document.querySelectorAll(".card.live").length;
+  var c=document.getElementById("cnt"); if(c)c.textContent=live+" فيديو من "+n;
+})();
+</script>
+</body>
+</html>
