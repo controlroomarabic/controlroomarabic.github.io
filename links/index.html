@@ -70,33 +70,17 @@ h1{font-size:clamp(18px,5.4vw,21px);font-weight:800;margin:0;letter-spacing:.2px
 .qrbtn canvas{width:100%;height:100%;display:block}
 footer{margin-top:16px;text-align:center;color:#3d545b;font-size:11px}
 
-/* enlarged QR */
+/* enlarged QR: the code and nothing else */
 .modal{
   position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
-  padding:16px;background:rgba(4,7,9,.965);
+  padding:28px;background:#04070a;cursor:zoom-out;
 }
 .modal.open{display:flex}
-.sheet{
-  width:100%;max-width:432px;background:#0b1215;border:1px solid #1d3238;border-radius:24px;
-  padding:14px 14px calc(14px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;align-items:center;gap:11px;
-  box-shadow:0 34px 90px -34px #000;
+.qrcard{
+  width:100%;max-width:min(82vw,400px);aspect-ratio:1;background:#fff;border-radius:22px;
+  overflow:hidden;line-height:0;box-shadow:0 34px 90px -30px #000;outline:none;cursor:default;
 }
-.sheetTop{display:flex;align-items:center;gap:9px;text-decoration:none;color:#e8f1f2;padding:4px 8px;border-radius:12px}
-.sheetTop:active{background:#0f1b20}
-.sheetLogo{width:32px;height:32px;border-radius:9px;display:block}
-.sheetName{font-size:17px;font-weight:800}
-.bigqr{width:100%;max-width:330px;background:#fff;border-radius:18px;overflow:hidden;line-height:0}
-.bigqr canvas{width:100%;height:auto;display:block}
-.sheetUrl{direction:ltr;unicode-bidi:plaintext;font-size:11px;color:#7e9499;text-align:center;word-break:break-all;max-width:100%;font-weight:600}
-.sheetActs{display:flex;gap:9px;width:100%}
-.btn{
-  flex:1 1 0;min-height:47px;display:flex;align-items:center;justify-content:center;
-  border-radius:14px;border:1px solid #1d3238;background:#0f1b20;color:#e8f1f2;
-  font:inherit;font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;
-}
-.btn.primary{background:#12303a;border-color:#1f4b57;color:#c9f4fb}
-.btn:active{transform:scale(.99)}
+.qrcard canvas{width:100%;height:100%;display:block}
 
 @media(min-width:860px){
   main{max-width:900px}
@@ -192,18 +176,9 @@ footer{margin-top:16px;text-align:center;color:#3d545b;font-size:11px}
   <footer>© غرفة التحكم بالعربي</footer>
 </main>
 
-<div class="modal" id="modal" aria-hidden="true">
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName">
-    <a class="sheetTop" id="mTop" href="#" target="_blank" rel="noopener">
-      <img class="sheetLogo" id="mLogo" src="" alt="">
-      <span class="sheetName" id="mName"></span>
-    </a>
-    <div class="bigqr"><canvas id="mCanvas" width="1" height="1"></canvas></div>
-    <div class="sheetUrl" id="mUrl"></div>
-    <div class="sheetActs">
-      <a class="btn primary" id="mOpen" href="#" target="_blank" rel="noopener">فتح الرابط</a>
-      <button class="btn" id="mClose" type="button">إغلاق</button>
-    </div>
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="رمز QR مكبّر">
+  <div class="qrcard" id="mCard" tabindex="-1">
+    <canvas id="mCanvas" width="1" height="1"></canvas>
   </div>
 </div>
 
@@ -2583,18 +2558,13 @@ var qrcode = function() {
   function paintAll() { cards.forEach(paintSmall); }
 
   var modal = document.getElementById("modal");
+  var mCard = document.getElementById("mCard");
   var mCanvas = document.getElementById("mCanvas");
-  var mLogo = document.getElementById("mLogo");
-  var mName = document.getElementById("mName");
-  var mUrl = document.getElementById("mUrl");
-  var mOpen = document.getElementById("mOpen");
-  var mTop = document.getElementById("mTop");
-  var mClose = document.getElementById("mClose");
   var current = null;
 
   function paintBig() {
     if (!current) return;
-    var w = Math.min(window.innerWidth - 88, 330);
+    var w = mCard.clientWidth || Math.min(window.innerWidth - 56, 400);
     drawQR(mCanvas, current.url, imgs[current.id], Math.round(w * dpr()));
   }
 
@@ -2603,20 +2573,15 @@ var qrcode = function() {
     if (!card) return;
     var btn = card.querySelector(".qrbtn");
     current = { id: id, url: btn.getAttribute("data-url"), name: btn.getAttribute("data-name") };
-    mLogo.src = LOGOS[id];
-    mLogo.alt = current.name;
-    mName.textContent = current.name;
-    mTop.href = current.url;
-    mOpen.href = current.url;
-    mUrl.textContent = current.url;
-    paintBig();
+    modal.setAttribute("aria-label", "رمز QR مكبّر: " + current.name);
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
+    paintBig();
     if (setHash !== false) {
       try { history.replaceState(null, "", "#" + id); } catch (e) {}
     }
-    mClose.focus({ preventScroll: true });
+    mCard.focus({ preventScroll: true });
   }
 
   function close() {
@@ -2632,8 +2597,10 @@ var qrcode = function() {
       open(card.getAttribute("data-id"));
     });
   });
-  mClose.addEventListener("click", close);
-  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  // tapping anywhere outside the code closes it
+  modal.addEventListener("click", function (e) {
+    if (!mCard.contains(e.target)) close();
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.classList.contains("open")) close();
   });
@@ -2662,4 +2629,4 @@ var qrcode = function() {
 })();
 </script>
 </body>
-</html>
+  </html>
