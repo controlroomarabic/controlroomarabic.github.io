@@ -43,7 +43,7 @@ function watch(){
   if(!window.MutationObserver)return;
   new MutationObserver(function(){
     if(!OV||BUSY)return;
-    clearTimeout(t); t=setTimeout(function(){BUSY=true;try{apply()}finally{BUSY=false}},120);
+    clearTimeout(t); t=setTimeout(function(){BUSY=true;try{apply();syncSocial()}finally{BUSY=false}},120);
   }).observe(r,{childList:true,subtree:true});
 }
 function el(t,a,x){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
@@ -139,6 +139,23 @@ function syncIcon(){
   }else if(!has&&ICON){ICON.remove();ICON=null}
 }
 
+
+/* Instagram in the social links row, same markup as the others */
+var IGURL="https://www.instagram.com/control.room.arabic/";
+function syncSocial(){
+  var links=document.querySelectorAll("a.crs-sub-link"), ref=null;
+  for(var i=0;i<links.length;i++){
+    if(links[i].href===IGURL)return;
+    if(/linkedin\.com/i.test(links[i].href))ref=links[i];
+  }
+  if(!ref||!ref.parentNode)return;
+  var a=document.createElement("a");
+  a.className=ref.className;
+  a.href=IGURL;a.target="_blank";a.rel="noopener noreferrer";
+  a.textContent="إنستجرام";
+  ref.parentNode.insertBefore(a,ref.nextSibling);
+}
+
 /* hidden entry: 5 quick taps near the top of the page, or #adm */
 var taps=0,last=0;
 function tap(e){
@@ -152,7 +169,7 @@ function tap(e){
 document.addEventListener("click",tap,true);
 document.addEventListener("touchstart",function(e){var t=e.touches&&e.touches[0];if(t)tap({clientY:t.clientY})},true);
 function boot(){
-  load();watch();syncIcon();
+  load();watch();syncIcon();syncSocial();
   if(location.hash==="#adm"||/[?&]admin=1/.test(location.search)){tok()?openEditor():screenKey()}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
