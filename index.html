@@ -103,4 +103,28 @@
   if(r&&window.MutationObserver){new MutationObserver(fix).observe(r,{childList:true,subtree:true})}
 })();
 </script>
+<script>
+(function(){
+  function order(){
+    var crs=document.querySelector('.crs'); if(!crs)return;
+    var ask=document.getElementById('ask'), foot=crs.querySelector('.crs-foot');
+    if(ask&&foot&&ask.nextElementSibling!==foot){foot.parentNode.insertBefore(ask,foot)}
+    var nav=document.querySelector('.crs-bar nav');
+    if(nav){
+      var a=nav.querySelector('a[href="#ask"]');
+      if(a&&a!==nav.lastElementChild){
+        nav.appendChild(a);
+        Array.prototype.forEach.call(nav.children,function(el,i){
+          var sm=el.querySelector('small');
+          if(sm)sm.textContent=('0'+(i+1)).slice(-2);
+        });
+      }
+    }
+  }
+  order();
+  var r=document.getElementById('root');
+  if(r&&window.MutationObserver){new MutationObserver(order).observe(r,{childList:true,subtree:true})}
+  window.addEventListener('load',order);
+})();
+</script>
 </body></html>
