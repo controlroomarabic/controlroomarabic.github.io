@@ -43,25 +43,25 @@ h1{font-size:21px;font-weight:800;margin:11px 0 4px;letter-spacing:.2px}
 .hint{font-size:11.5px;color:#6b8287;margin:9px 0 0;font-weight:600}
 .links{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
 .card{
-  display:flex;align-items:center;gap:11px;padding:9px;
-  background:#0b1215;border:1px solid #17262b;border-radius:17px;
+  display:flex;align-items:center;gap:9px;padding:9px 11px;
+  background:#0b1215;border:1px solid #17262b;border-radius:16px;
 }
-.qrbtn{
-  flex:0 0 auto;width:112px;height:112px;padding:0;border:0;border-radius:13px;
-  background:#fff;line-height:0;overflow:hidden;cursor:zoom-in;
-  box-shadow:0 0 0 1px #24444e,0 8px 20px -14px #000;
-  transition:transform .12s ease;
-}
-.qrbtn:active{transform:scale(.96)}
-.qrbtn:focus-visible{outline:2px solid #4fd8e8;outline-offset:2px}
-.qrbtn canvas{width:100%;height:100%;display:block}
 .row{
-  flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0;min-height:100px;
-  padding:6px 2px;border-radius:13px;text-decoration:none;color:#e8f1f2;
+  flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0;min-height:64px;
+  padding:4px 2px;border-radius:12px;text-decoration:none;color:#e8f1f2;
   transition:background .15s;
 }
 .row:active{background:#0f1b20}
 @media(hover:hover){.row:hover{background:#0f1b20}}
+.qrbtn{
+  flex:0 0 auto;width:64px;height:64px;padding:0;border:0;border-radius:10px;
+  background:#fff;line-height:0;overflow:hidden;cursor:zoom-in;
+  box-shadow:0 0 0 1px #24444e,0 6px 16px -12px #000;
+  transition:transform .12s ease;
+}
+.qrbtn:active{transform:scale(.94)}
+.qrbtn:focus-visible{outline:2px solid #4fd8e8;outline-offset:2px}
+.qrbtn canvas{width:100%;height:100%;display:block}
 .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#05080a;border:1px solid #17262b}
 .ic svg{width:21px;height:21px;display:block}
 .tx{flex:1 1 auto;display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -101,8 +101,8 @@ footer{margin-top:16px;text-align:center;color:#3d545b;font-size:11px}
 @media(min-width:860px){
   main{max-width:900px}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  .qrbtn{width:126px;height:126px}
-  .row{min-height:120px}
+  .qrbtn{width:72px;height:72px}
+  .row{min-height:72px}
   .hd img{width:84px;height:84px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -118,92 +118,92 @@ footer{margin-top:16px;text-align:center;color:#3d545b;font-size:11px}
   </div>
   <ul class="links">
     <li class="card" data-id="youtube">
+      <a class="row" href="https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ" target="_blank" rel="noopener">
+        <span class="tx"><b>يوتيوب</b><small>القناة الرسمية</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><g fill="#ff4d4d"><path d="M23 12s0-3.6-.46-5.33a2.78 2.78 0 0 0-1.95-1.96C18.86 4.25 12 4.25 12 4.25s-6.86 0-8.59.46A2.78 2.78 0 0 0 1.46 6.67C1 8.4 1 12 1 12s0 3.6.46 5.33a2.78 2.78 0 0 0 1.95 1.96c1.73.46 8.59.46 8.59.46s6.86 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96C23 15.6 23 12 23 12z"/><path d="M9.75 15.02V8.98L15.5 12l-5.75 3.02z" fill="#0b1215"/></g></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ" data-name="يوتيوب"
               aria-label="تكبير رمز QR: يوتيوب">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://www.youtube.com/channel/UC0MW_R61DkiuCwQ2qyDuXsQ" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><g fill="#ff4d4d"><path d="M23 12s0-3.6-.46-5.33a2.78 2.78 0 0 0-1.95-1.96C18.86 4.25 12 4.25 12 4.25s-6.86 0-8.59.46A2.78 2.78 0 0 0 1.46 6.67C1 8.4 1 12 1 12s0 3.6.46 5.33a2.78 2.78 0 0 0 1.95 1.96c1.73.46 8.59.46 8.59.46s6.86 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96C23 15.6 23 12 23 12z"/><path d="M9.75 15.02V8.98L15.5 12l-5.75 3.02z" fill="#0b1215"/></g></svg></span>
-        <span class="tx"><b>يوتيوب</b><small>القناة الرسمية</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="tiktok">
+      <a class="row" href="https://www.tiktok.com/@control.room.arab" target="_blank" rel="noopener">
+        <span class="tx"><b>تيك توك</b><small>@control.room.arab</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#e8f1f2" d="M16.6 5.82A5.6 5.6 0 0 1 15.3 2h-3.1v13.1a2.6 2.6 0 1 1-1.85-2.5V9.4a5.7 5.7 0 1 0 4.95 5.65V9.1a8.7 8.7 0 0 0 4.3 1.5V7.5a5.5 5.5 0 0 1-3-1.68z"/></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://www.tiktok.com/@control.room.arab" data-name="تيك توك"
               aria-label="تكبير رمز QR: تيك توك">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://www.tiktok.com/@control.room.arab" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#e8f1f2" d="M16.6 5.82A5.6 5.6 0 0 1 15.3 2h-3.1v13.1a2.6 2.6 0 1 1-1.85-2.5V9.4a5.7 5.7 0 1 0 4.95 5.65V9.1a8.7 8.7 0 0 0 4.3 1.5V7.5a5.5 5.5 0 0 1-3-1.68z"/></svg></span>
-        <span class="tx"><b>تيك توك</b><small>@control.room.arab</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="linkedin">
+      <a class="row" href="https://www.linkedin.com/company/control-room-arabic" target="_blank" rel="noopener">
+        <span class="tx"><b>لينكدإن</b><small>Control Room Arabic</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#4fa3e8" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.83v1.5h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12v5.46h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://www.linkedin.com/company/control-room-arabic" data-name="لينكدإن"
               aria-label="تكبير رمز QR: لينكدإن">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://www.linkedin.com/company/control-room-arabic" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#4fa3e8" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.83v1.5h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12v5.46h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg></span>
-        <span class="tx"><b>لينكدإن</b><small>Control Room Arabic</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="instagram">
+      <a class="row" href="https://www.instagram.com/control.room.arabic/" target="_blank" rel="noopener">
+        <span class="tx"><b>إنستجرام</b><small>@control.room.arabic</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#e1558c" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#e1558c" stroke="none"/></g></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://www.instagram.com/control.room.arabic/" data-name="إنستجرام"
               aria-label="تكبير رمز QR: إنستجرام">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://www.instagram.com/control.room.arabic/" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#e1558c" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#e1558c" stroke="none"/></g></svg></span>
-        <span class="tx"><b>إنستجرام</b><small>@control.room.arabic</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="facebook">
+      <a class="row" href="https://www.facebook.com/controlroomarabic" target="_blank" rel="noopener">
+        <span class="tx"><b>فيسبوك</b><small>facebook.com/controlroomarabic</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#1877f2" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22C18.34 21.24 22 17.08 22 12.06z"/></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://www.facebook.com/controlroomarabic" data-name="فيسبوك"
               aria-label="تكبير رمز QR: فيسبوك">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://www.facebook.com/controlroomarabic" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#1877f2" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22C18.34 21.24 22 17.08 22 12.06z"/></svg></span>
-        <span class="tx"><b>فيسبوك</b><small>facebook.com/controlroomarabic</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="site">
+      <a class="row" href="https://controlroomarabic.github.io/" target="_blank" rel="noopener">
+        <span class="tx"><b>الموقع</b><small>controlroomarabic.github.io</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#4fd8e8" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></g></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://controlroomarabic.github.io/" data-name="الموقع"
               aria-label="تكبير رمز QR: الموقع">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://controlroomarabic.github.io/" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#4fd8e8" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></g></svg></span>
-        <span class="tx"><b>الموقع</b><small>controlroomarabic.github.io</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="app">
+      <a class="row" href="https://controlroom-app.surge.sh/" target="_blank" rel="noopener">
+        <span class="tx"><b>التطبيق</b><small>controlroom-app.surge.sh</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#ffb547" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="1.1" fill="#ffb547" stroke="none"/></g></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://controlroom-app.surge.sh/" data-name="التطبيق"
               aria-label="تكبير رمز QR: التطبيق">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://controlroom-app.surge.sh/" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#ffb547" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r="1.1" fill="#ffb547" stroke="none"/></g></svg></span>
-        <span class="tx"><b>التطبيق</b><small>controlroom-app.surge.sh</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
     <li class="card" data-id="apk">
+      <a class="row" href="https://github.com/controlroomarabic/controlroomarabic.github.io/releases/download/v1.0.1/6-ghorfa-controlroom.apk" target="_blank" rel="noopener">
+        <span class="tx"><b>تحميل التطبيق (APK)</b><small>أندرويد</small></span>
+        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#9fe6b4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></g></svg></span>
+      </a>
       <button class="qrbtn" type="button" data-url="https://github.com/controlroomarabic/controlroomarabic.github.io/releases/download/v1.0.1/6-ghorfa-controlroom.apk" data-name="تحميل التطبيق (APK)"
               aria-label="تكبير رمز QR: تحميل التطبيق (APK)">
         <canvas width="1" height="1" aria-hidden="true"></canvas>
       </button>
-      <a class="row" href="https://github.com/controlroomarabic/controlroomarabic.github.io/releases/download/v1.0.1/6-ghorfa-controlroom.apk" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#9fe6b4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></g></svg></span>
-        <span class="tx"><b>تحميل التطبيق (APK)</b><small>أندرويد</small></span>
-        <span class="arw" aria-hidden="true">‹</span>
-      </a>
+      <span class="arw" aria-hidden="true">‹</span>
     </li>
   </ul>
   <footer>© غرفة التحكم بالعربي</footer>
@@ -2559,28 +2559,29 @@ var qrcode = function() {
     qr.addData(url);
     qr.make();
     var n = qr.getModuleCount(), quiet = 4, total = n + quiet * 2;
-    var scale = Math.max(2, Math.floor(targetPx / total));
+    var scale = Math.max(1, Math.floor(targetPx / total));
     var dim = scale * total;
-    canvas.width = dim;
-    canvas.height = dim;
+    var off = Math.round((targetPx - dim) / 2);
+    canvas.width = targetPx;
+    canvas.height = targetPx;
     var ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, dim, dim);
+    ctx.fillRect(0, 0, targetPx, targetPx);
     ctx.fillStyle = "#05080a";
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
         if (qr.isDark(r, c)) {
-          ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          ctx.fillRect(off + (c + quiet) * scale, off + (r + quiet) * scale, scale, scale);
         }
       }
     }
     if (img && img.naturalWidth) {
       var lw = Math.round(dim * 0.235);
       var pad = Math.max(scale, Math.round(scale * 1.3));
-      var x = Math.round((dim - lw) / 2), y = x;
+      var x = Math.round((targetPx - lw) / 2), y = x;
       ctx.fillStyle = "#ffffff";
-      roundRect(ctx, x - pad, y - pad, lw + pad * 2, lw + pad * 2, Math.round(dim * 0.03));
+      roundRect(ctx, x - pad, y - pad, lw + pad * 2, lw + pad * 2, Math.max(2, Math.round(dim * 0.03)));
       ctx.fill();
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(img, x, y, lw, lw);
@@ -2679,4 +2680,4 @@ var qrcode = function() {
 })();
 </script>
 </body>
-</html>
+  </html>
