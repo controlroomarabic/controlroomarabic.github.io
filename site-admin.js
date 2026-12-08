@@ -46,6 +46,11 @@ function watch(){
     clearTimeout(t); t=setTimeout(function(){BUSY=true;try{apply();syncSocial()}finally{BUSY=false}},120);
   }).observe(r,{childList:true,subtree:true});
 }
+function watchSocial(){
+  if(!window.MutationObserver)return;
+  var t=null;
+  new MutationObserver(function(){clearTimeout(t);t=setTimeout(syncSocial,150)}).observe(rootEl(),{childList:true,subtree:true});
+}
 function el(t,a,x){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e}
 function close(){if(ROOT){ROOT.remove();ROOT=null;document.documentElement.style.overflow=""}}
 function wrap(title){
@@ -169,7 +174,8 @@ function tap(e){
 document.addEventListener("click",tap,true);
 document.addEventListener("touchstart",function(e){var t=e.touches&&e.touches[0];if(t)tap({clientY:t.clientY})},true);
 function boot(){
-  load();watch();syncIcon();syncSocial();
+  load();watch();watchSocial();syncIcon();syncSocial();
+  [200,700,1600,3000].forEach(function(ms){setTimeout(syncSocial,ms)});
   if(location.hash==="#adm"||/[?&]admin=1/.test(location.search)){tok()?openEditor():screenKey()}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
