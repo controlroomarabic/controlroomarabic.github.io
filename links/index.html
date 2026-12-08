@@ -2605,6 +2605,17 @@ var qrcode = function() {
     if (e.key === "Escape" && modal.classList.contains("open")) close();
   });
 
+  // the #platform hash opens that code, whether the page just loaded or not
+  function syncHash() {
+    var id = (location.hash || "").slice(1);
+    if (id && LOGOS[id]) {
+      if (!current) open(id, false);
+    } else if (!id && current) {
+      close();
+    }
+  }
+  window.addEventListener("hashchange", syncHash);
+
   var t;
   window.addEventListener("resize", function () {
     clearTimeout(t);
@@ -2622,11 +2633,10 @@ var qrcode = function() {
 
   Promise.all(pending).then(function () {
     paintAll();
-    var id = (location.hash || "").slice(1);
-    if (id && LOGOS[id]) open(id, false);
+    syncHash();
     document.documentElement.setAttribute("data-qr-ready", "1");
   });
 })();
 </script>
 </body>
-  </html>
+      </html>
