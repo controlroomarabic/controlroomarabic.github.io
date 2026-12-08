@@ -1,0 +1,52 @@
+name: site quiz drawer
+
+on:
+  push:
+    paths:
+      - '.github/workflows/site-quiz-drawer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the quiz series to the side menu
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import sys
+          p = 'index-new0e9fd08a.js'
+          s = open(p, encoding='utf-8').read()
+          if 'اختبر نفسك' in s:
+              print('already patched')
+              sys.exit(0)
+          anchor = 'c.jsxs("a",{href:"#episodes",onClick:u("episodes"),children:[c.jsx("small",{children:"02"}),"الحلقات"]})'
+          assert s.count(anchor) == 1, 'episodes menu anchor not found exactly once'
+          pairs = [
+              ('children:[c.jsx("small",{children:"06"}),"تواصل"]', 'children:[c.jsx("small",{children:"07"}),"تواصل"]'),
+              ('children:[c.jsx("small",{children:"05"}),"الأسئلة الشائعة"]', 'children:[c.jsx("small",{children:"06"}),"الأسئلة الشائعة"]'),
+              ('children:[c.jsx("small",{children:"04"}),"عن القناة"]', 'children:[c.jsx("small",{children:"05"}),"عن القناة"]'),
+              ('children:[c.jsx("small",{children:"03"}),"اسأل مشغّل"]', 'children:[c.jsx("small",{children:"04"}),"اسأل مشغّل"]'),
+          ]
+          for a, b in pairs:
+              assert s.count(a) == 1, 'menu item anchor missing: ' + a
+              s = s.replace(a, b)
+          ins = ',c.jsxs("a",{href:"/quiz/",children:[c.jsx("small",{children:"03"}),"اختبر نفسك"]})'
+          s = s.replace(anchor, anchor + ins)
+          assert s.count('اختبر نفسك') == 1
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched')
+          PY
+      - name: Commit the patched bundle
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add index-new0e9fd08a.js
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "Add the اختبر نفسك series to the side menu"
+          git push
