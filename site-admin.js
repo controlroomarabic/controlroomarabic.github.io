@@ -53,6 +53,7 @@ function wrap(title){
   var b=el("b",null,title);b.style.cssText="font-size:16px;flex:1";
   var x=el("button",null,"×");x.type="button";x.style.cssText="background:#22314d;color:#fff;border:0;border-radius:8px;width:34px;height:34px;font-size:18px";
   x.onclick=close;hd.appendChild(b);hd.appendChild(x);ROOT.appendChild(hd);
+  document.body.appendChild(ROOT);
   return ROOT;
 }
 function screenKey(){
