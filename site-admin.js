@@ -1,6 +1,7 @@
 /* CRS site editor: text overrides + hidden admin. Saves to the crs-content worker. */
 (function(){
 var API="https://crs-content.mahmoud-raghy.workers.dev";
+var GEAR='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>';
 var TK="crs-site-key", OV=null, BUSY=false, ROOT=null;
 function tok(){try{return localStorage.getItem(TK)||""}catch(e){return""}}
 function setTok(v){try{if(v)localStorage.setItem(TK,v);else localStorage.removeItem(TK)}catch(e){}}
@@ -92,7 +93,7 @@ function openEditor(){
   var inputs=[];
   for(var i=0;i<s.length;i++){
     var row=el("div");row.style.cssText="border:1px solid #22314d;border-radius:10px;padding:10px;background:#0e1830";
-    var lab=el("div",null,s[i].t.slice(0,70));lab.style.cssText="font-size:12px;color:#8ea6c9;margin-bottom:6px";
+    var lab=el("div",null,(i+1)+" · "+s[i].t.slice(0,60));lab.style.cssText="font-size:12px;color:#8ea6c9;margin-bottom:6px";
     var ta=el("textarea");ta.value=OV&&OV[s[i].k]?OV[s[i].k]:s[i].t;ta.rows=2;
     ta.style.cssText="width:100%;padding:10px;border-radius:8px;border:1px solid #2b3d5c;background:#0b1220;color:#e9f1ff;font-size:15px;font-family:inherit";
     row.appendChild(lab);row.appendChild(ta);d.appendChild(row);
@@ -131,8 +132,8 @@ function syncIcon(){
     ICON=document.createElement("button");
     ICON.type="button";
     ICON.setAttribute("aria-label","تعديل الموقع");
-    ICON.textContent="\u270E";
-    ICON.style.cssText="position:fixed;top:8px;left:8px;z-index:99998;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(11,18,32,.55);color:#cfe0ff;font-size:16px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)";
+    ICON.innerHTML=GEAR;
+    ICON.style.cssText="position:fixed;top:8px;right:8px;z-index:99998;width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,241,242,.22);background:rgba(11,18,32,.55);color:#e8f1f2;line-height:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)";
     ICON.onclick=function(ev){ev.stopPropagation();openEditor()};
     document.body.appendChild(ICON);
   }else if(!has&&ICON){ICON.remove();ICON=null}
