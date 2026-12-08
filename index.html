@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#05080a"/>
 <link rel="canonical" href="https://controlroomarabic.github.io/"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="preload" as="image" href="/og.jpg"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="غرفة التحكم بالعربي"/>
 <meta property="og:locale" content="ar_AR"/>
@@ -24,13 +25,16 @@
 </head>
 <body>
 <style>
-.crs-welcome{font-family:'Cairo',system-ui,sans-serif;background:#05080a;color:#e8eef0;
+.crs-hero{position:relative;overflow:hidden;background:#05080a url("/og.jpg") center 34%/cover no-repeat}
+.crs-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,8,10,.58) 0%,rgba(5,8,10,.50) 26%,rgba(5,8,10,.84) 68%,rgba(5,8,10,.97) 90%,#05080a 100%)}
+.crs-welcome{position:relative;z-index:1;font-family:'Cairo',system-ui,sans-serif;background:transparent;color:#e8eef0;
  max-width:860px;margin:0 auto;padding:56px 22px 40px;min-height:100vh;box-sizing:border-box}
 .crs-welcome .badge{display:inline-block;border:1px solid #7fd1c4;color:#7fd1c4;border-radius:999px;
  padding:4px 14px;font-size:14px;margin-bottom:18px}
-.crs-welcome h1{font-size:34px;line-height:1.35;margin:0 0 14px}
-.crs-welcome .lede{font-size:19px;color:#9fb3b8;margin:0 0 22px}
-.crs-welcome .about{font-size:17px;line-height:2;color:#cdd9dc;margin:0 0 8px}
+.crs-welcome h1{font-size:34px;line-height:1.35;margin:0 0 14px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.crs-welcome .lede{font-size:19px;color:#b9c8cc;margin:0 0 22px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.crs-welcome .about{font-size:17px;line-height:2;color:#d7e2e5;margin:0 0 8px;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 .crs-welcome .about p{margin:0 0 14px}
 .crs-welcome h2{font-size:16px;color:#7fd1c4;margin:34px 0 12px;font-weight:600}
 .crs-welcome ul.menu{list-style:none;padding:0;margin:0;display:grid;
@@ -42,6 +46,7 @@
 .crs-welcome .post a{color:#7fd1c4}
 .crs-welcome .scroll{display:block;margin:30px 0 6px;color:#6f8489;font-size:14px;text-decoration:none}
 </style>
+<section class="crs-hero">
 <section class="crs-welcome" id="welcome">
   <span class="badge">تدريب بالعربي</span>
   <h1>أهلاً بيكم في غرفة التحكم بالعربي</h1>
@@ -50,6 +55,7 @@
     <p>اشتغلت سنين طويلة في غرف التحكم والمراقبة، وفي المجال ده لاحظت إن مفيش محتوى عربي بسيط بيشرح الشغل الفعلي: المشغّل بيشوف إيه، وإزاي يفرّق بين حادثة وشبه حادث، وإزاي يكتب تقرير ينفع دليل، وإزاي يسلّم الشيفت من غير ما حاجة تضيع.</p>
     <p>عشان كده بدأت قناة «غرفة التحكم بالعربي»: شروح عملية ومبسطة للمبتدئين وللشغالين في المجال، فيديوهات قصيرة وحلقات كاملة.</p>
   </div>
+</section>
 </section>
 <div id="root"><main style="font-family:sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.8;color:#e8eef0;background:#05080a">
 <h1>غرفة التحكم بالعربي</h1>
