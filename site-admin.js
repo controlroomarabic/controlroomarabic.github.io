@@ -5,18 +5,20 @@ var TK="crs-site-key", OV=null, BUSY=false, ROOT=null;
 function tok(){try{return localStorage.getItem(TK)||""}catch(e){return""}}
 function setTok(v){try{if(v)localStorage.setItem(TK,v);else localStorage.removeItem(TK)}catch(e){}}
 function rootEl(){return document.getElementById("root")||document.body}
-var SEL="h1,h2,h3,h4,p,li,blockquote,figcaption,strong,a";
+var SEL="h1,h2,h3,h4,p,li,blockquote,figcaption,strong";
+var SKIP="nav,header,footer,button,a,.crsadm,.crs-foot";
 function slots(){
   var r=rootEl(), out=[], i=0, els=r.querySelectorAll(SEL);
   for(var k=0;k<els.length;k++){
     var e=els[k];
-    if(ROOT&&ROOT.contains(e))continue;
-    if(e.closest&&e.closest(".crsadm"))continue;
+    if(e.closest&&e.closest(SKIP))continue;
     var t=(e.textContent||"").replace(/\s+/g," ").trim();
-    if(t.length<8)continue;
+    if(t.length<10)continue;
+    if(!/[\u0600-\u06FFA-Za-z]/.test(t))continue;
     var inner=e.querySelector(SEL);
     if(inner)continue;
     out.push({k:"b"+i,e:e,t:t}); i++;
+    if(i>=140)break;
   }
   return out;
 }
