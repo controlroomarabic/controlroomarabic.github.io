@@ -1,0 +1,158 @@
+name: ep24 publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ep24-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the episode page and patch the list, sitemap and fallback
+        run: |
+          set -euo pipefail
+          printf %s \
+            'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KaW1wb3J0IGlvLCBzeXMKClRJVExFID0gItin2YTZhdiz2YXZiNitINmI2KfZhNmF2YXZ' \
+            'htmI2Lkg2KzZiNmR2Ycg2LrYsdmB2Kkg2KfZhNiq2K3Zg9mFIHwg2akg2YLZiNin2LnYryDYqNiq2LTYqti62YQg2KjYrNivIgpD' \
+            'SEFQVEVSUyA9IFsKICAgICLZoDrZoNmgINi62LHZgdipINin2YTYqtit2YPZhSDCtyDZhdiz2YXZiNitINmI2YXZhdmG2YjYuSIs' \
+            'CiAgICAi2aA62aLZoiDYp9mE2YXYqNiv2KM6INin2YTYutix2YHYqSDZhtmC2LfYqSDZgtix2KfYsSIsCiAgICAi2aA62aTZqCDY' \
+            'p9mE2YLYp9i52K/YqSDZoTog2KfZhNiv2K7ZiNmEIiwKICAgICLZoTrZodmgINin2YTZgtin2LnYr9ipINmiOiDYp9mE2LTYp9i0' \
+            '2KfYqiDYqNiq2KrZgdiq2K0g2YTZitmHIiwKICAgICLZoTrZo9mnINin2YTZgtin2LnYr9ipINmjOiDYp9mE2YXZiNio2KfZitmE' \
+            'INmI2KfZhNiq2LXZiNmK2LEiLAogICAgItmiOtmg2aIg2KfZhNmC2KfYudiv2Kkg2aQ6INin2YTYqtiz2KzZitmE2KfYqiIsCiAg' \
+            'ICAi2aI62aLZqCDYp9mE2YLYp9i52K/YqSDZpTog2KfZhNmD2YTYp9mFINi52YYg2KfZhNit2KfYr9ir2KkiLAogICAgItmiOtml' \
+            '2akg2KfZhNmC2KfYudiv2Kkg2aY6INin2KrYrtin2LAg2YLYsdin2LEiLAogICAgItmjOtmi2aQg2KfZhNmC2KfYudiv2Kkg2ac6' \
+            'INil2YrZgtin2YEg2KfZhNi52YXZhCIsCiAgICAi2aM62aTZqSDYp9mE2YLYp9i52K/YqSDZqDog2KfZhNmF2LTYutmR2YQg2YbZ' \
+            'gdiz2YciLAogICAgItmkOtmg2acg2KfZhNmC2KfYudiv2Kkg2ak6INiq2LPZhNmK2YUg2KfZhNi02YrZgdiqIiwKXQpJTlRSTyA9' \
+            'ICLYp9mE2LrYsdmB2Kkg2YbZgti32Kkg2YLYsdin2LE6INmD2YQg2KfZhNmE2Yog2KjZitiv2K7ZhNmH2Kcg2YjZg9mEINin2YTZ' \
+            'hNmKINio2YrYt9mE2Lkg2YXZhtmH2Kcg2YTZhyDZgtin2LnYr9ipLiDYqtiz2Lkg2YLZiNin2LnYryDYqNiq2K3ZhdmKINin2YTY' \
+            'tNi62YQg2YjYp9mE2YHYsdmK2YIg2YjYp9mE2KrYs9is2YrZhNin2Kog2YbZgdiz2YfYpy4iClJVTEVTID0gItin2YTYr9iu2YjZ' \
+            'hNiMINin2YTYtNin2LTYp9iqINio2KrYqtmB2KrYrSDZhNmK2YfYjCDYp9mE2YXZiNio2KfZitmEINmI2KfZhNiq2LXZiNmK2LHY' \
+            'jCDYp9mE2KrYs9is2YrZhNin2KrYjCDYp9mE2YPZhNin2YUg2LnZhiDYp9mE2K3Yp9iv2KvYqdiMINin2KrYrtin2LAg2YLYsdin' \
+            '2LHYjCDYpdmK2YLYp9mBINin2YTYudmF2YTYjCDYp9mE2YXYtNi62ZHZhCDZhtmB2LPZh9iMINiq2LPZhNmK2YUg2KfZhNi02YrZ' \
+            'gdiqLiIKREVTQyA9ICLYp9mE2YXYs9mF2YjYrSDZiNin2YTZhdmF2YbZiNi5INis2YjZkdmHINi62LHZgdipINin2YTYqtit2YPZ' \
+            'hTog2KrYs9i5INmC2YjYp9i52K8g2YTZhNiv2K7ZiNmEINmI2KfZhNi02KfYtNin2Kog2YjYp9mE2YXZiNio2KfZitmEINmI2KfZ' \
+            'hNiq2LXZiNmK2LEg2YjYp9mE2KrYs9is2YrZhNin2Kog2YjYp9mE2YPZhNin2YUg2LnZhiDYp9mE2K3Yp9iv2KvYqSDZiNin2KrY' \
+            'rtin2LAg2KfZhNmC2LHYp9ixINmI2KXZitmC2KfZgSDYp9mE2LnZhdmEINmI2KrYs9mE2YrZhSDYp9mE2LTZitmB2KrYjCDZhdmG' \
+            'INit2YTZgtin2Kog2YLZhtin2Kkg2LrYsdmB2Kkg2KfZhNiq2K3Zg9mFINio2KfZhNi52LHYqNmKLiIKUE9TVEVSID0gImh0dHBz' \
+            'Oi8vY3JzLXF1aXouc3VyZ2Uuc2gvZXAyNC5qcGciClZJREVPID0gImh0dHBzOi8vY3JzLXF1aXouc3VyZ2Uuc2gvZXAyNC5tcDQi' \
+            'CgpkZWYgcmQocCk6CiAgICB3aXRoIGlvLm9wZW4ocCwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgICAgICByZXR1cm4gZi5y' \
+            'ZWFkKCkKCmRlZiB3cihwLCBzKToKICAgIHdpdGggaW8ub3BlbihwLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAg' \
+            'ICAgZi53cml0ZShzKQoKZGVmIHJlcChzLCBvbGQsIG5ldywgbGFiZWwpOgogICAgbiA9IHMuY291bnQob2xkKQogICAgaWYgbiAh' \
+            'PSAxOgogICAgICAgIHN5cy5leGl0KCJhbmNob3IgZmFpbGVkOiAlcyAoY291bnQ9JWQpIiAlIChsYWJlbCwgbikpCiAgICByZXR1' \
+            'cm4gcy5yZXBsYWNlKG9sZCwgbmV3KQoKUEFHRSA9ICIiIjwhZG9jdHlwZSBodG1sPgo8aHRtbCBsYW5nPSJhciIgZGlyPSJydGwi' \
+            'PjxoZWFkPjxtZXRhIGNoYXJzZXQ9IlVURi04Ii8+CjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Ut' \
+            'd2lkdGgsIGluaXRpYWwtc2NhbGU9MS4wIi8+Cjx0aXRsZT5fX1RJVExFX18gfCDYutix2YHYqSDYp9mE2KrYrdmD2YUg2KjYp9mE' \
+            '2LnYsdio2Yo8L3RpdGxlPgo8bWV0YSBuYW1lPSJkZXNjcmlwdGlvbiIgY29udGVudD0iX19ERVNDX18iLz4KPG1ldGEgbmFtZT0i' \
+            'dGhlbWUtY29sb3IiIGNvbnRlbnQ9IiMwNTA4MGEiLz4KPGxpbmsgcmVsPSJjYW5vbmljYWwiIGhyZWY9Imh0dHBzOi8vY29udHJv' \
+            'bHJvb21hcmFiaWMuZ2l0aHViLmlvL2VwaXNvZGUvMjQiLz4KPGxpbmsgcmVsPSJpY29uIiB0eXBlPSJpbWFnZS9zdmcreG1sIiBo' \
+            'cmVmPSIvZmF2aWNvbi5zdmciLz4KPG1ldGEgcHJvcGVydHk9Im9nOnR5cGUiIGNvbnRlbnQ9InZpZGVvLm90aGVyIi8+CjxtZXRh' \
+            'IHByb3BlcnR5PSJvZzpzaXRlX25hbWUiIGNvbnRlbnQ9Iti62LHZgdipINin2YTYqtit2YPZhSDYqNin2YTYudix2KjZiiIvPgo8' \
+            'bWV0YSBwcm9wZXJ0eT0ib2c6bG9jYWxlIiBjb250ZW50PSJhcl9BUiIvPgo8bWV0YSBwcm9wZXJ0eT0ib2c6dGl0bGUiIGNvbnRl' \
+            'bnQ9Il9fVElUTEVfXyB8INi62LHZgdipINin2YTYqtit2YPZhSDYqNin2YTYudix2KjZiiIvPgo8bWV0YSBwcm9wZXJ0eT0ib2c6' \
+            'ZGVzY3JpcHRpb24iIGNvbnRlbnQ9Il9fREVTQ19fIi8+CjxtZXRhIHByb3BlcnR5PSJvZzp1cmwiIGNvbnRlbnQ9Imh0dHBzOi8v' \
+            'Y29udHJvbHJvb21hcmFiaWMuZ2l0aHViLmlvL2VwaXNvZGUvMjQiLz4KPG1ldGEgcHJvcGVydHk9Im9nOmltYWdlIiBjb250ZW50' \
+            'PSJfX1BPU1RFUl9fIi8+CjxtZXRhIHByb3BlcnR5PSJvZzppbWFnZTp3aWR0aCIgY29udGVudD0iMTI4MCIvPjxtZXRhIHByb3Bl' \
+            'cnR5PSJvZzppbWFnZTpoZWlnaHQiIGNvbnRlbnQ9IjcyMCIvPgo8bWV0YSBuYW1lPSJ0d2l0dGVyOmNhcmQiIGNvbnRlbnQ9InN1' \
+            'bW1hcnlfbGFyZ2VfaW1hZ2UiLz4KPG1ldGEgbmFtZT0idHdpdHRlcjp0aXRsZSIgY29udGVudD0iX19USVRMRV9fIHwg2LrYsdmB' \
+            '2Kkg2KfZhNiq2K3Zg9mFINio2KfZhNi52LHYqNmKIi8+CjxtZXRhIG5hbWU9InR3aXR0ZXI6ZGVzY3JpcHRpb24iIGNvbnRlbnQ9' \
+            'Il9fREVTQ19fIi8+CjxtZXRhIG5hbWU9InR3aXR0ZXI6aW1hZ2UiIGNvbnRlbnQ9Il9fUE9TVEVSX18iLz4KICA8c2NyaXB0IHR5' \
+            'cGU9Im1vZHVsZSIgY3Jvc3NvcmlnaW4gc3JjPSIvaW5kZXgtbmV3MGU5ZmQwOGEuanMiPjwvc2NyaXB0PgogIDxsaW5rIHJlbD0i' \
+            'c3R5bGVzaGVldCIgY3Jvc3NvcmlnaW4gaHJlZj0iL2luZGV4LW5ldzFkZWEwNmIwLmNzcyI+CiAgPHNjcmlwdCBkZWZlciBzcmM9' \
+            'Ii9jcnMtcGRmLmpzIj48L3NjcmlwdD4KPHNjcmlwdCBkZWZlciBzcmM9Ii9jcnMtZXAtZmFsbGJhY2suanMiPjwvc2NyaXB0Pgo8' \
+            'L2hlYWQ+Cjxib2R5PjxkaXYgaWQ9InJvb3QiPjxtYWluIHN0eWxlPSJmb250LWZhbWlseTpzYW5zLXNlcmlmO21heC13aWR0aDo3' \
+            'MjBweDttYXJnaW46MCBhdXRvO3BhZGRpbmc6MjRweDtsaW5lLWhlaWdodDoxLjg7Y29sb3I6I2U4ZWVmMDtiYWNrZ3JvdW5kOiMw' \
+            'NTA4MGEiPgo8aDE+2LrYsdmB2Kkg2KfZhNiq2K3Zg9mFINio2KfZhNi52LHYqNmKPC9oMT4KPHA+2YLZhtin2Kkg2KrYr9ix2YrY' \
+            'qCDYqNin2YTYudix2KjZiiDZhNmF2LTYutmR2YTZiiDYp9mE2YPYp9mF2YrYsdin2Kog2YjYutix2YEg2KfZhNmF2LHYp9mC2KjY' \
+            'qTog2LTYsditINio2LPZiti3INmE2LTYutmEINin2YTYtNmK2YHYqiDZiNin2YTZg9in2YXZitix2KfYqiDZiNin2YTYqNmE2KfY' \
+            'utin2Kog2YjYp9mE2KXZhtiw2KfYsdin2KrYjCDYqNin2YTZhdi12LHZii48L3A+CjxwPtiq2LTZiNmBINil2YrZh9iMINiq2KrY' \
+            'tdix2YEg2KXYstin2YrYjCDYqtio2YTZkdi6INi12K0uPC9wPgo8dWw+CjxsaT48YSBocmVmPSJodHRwczovL3d3dy55b3V0dWJl' \
+            'LmNvbS9jaGFubmVsL1VDME1XX1I2MURraXVDd1EycXlEdVhzUSIgc3R5bGU9ImNvbG9yOiM3ZmQxYzQiPtmC2YbYp9ipINmK2YjY' \
+            'qtmK2YjYqDwvYT48L2xpPgo8bGk+PGEgaHJlZj0iaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2NvbnRyb2xyb29tYXJhYmljIiBz' \
+            'dHlsZT0iY29sb3I6IzdmZDFjNCI+2LXZgdit2Kkg2YHZitiz2KjZiNmDPC9hPjwvbGk+CjxsaT48YSBocmVmPSJodHRwczovL3d3' \
+            'dy5saW5rZWRpbi5jb20vY29tcGFueS9jb250cm9sLXJvb20tYXJhYmljIiBzdHlsZT0iY29sb3I6IzdmZDFjNCI+2YTZitmG2YPY' \
+            'r9il2YY8L2E+PC9saT4KPGxpPjxhIGhyZWY9Imh0dHBzOi8vd3d3LnRpa3Rvay5jb20vQGNvbnRyb2wucm9vbS5hcmFiIiBzdHls' \
+            'ZT0iY29sb3I6IzdmZDFjNCI+2KrZitmDINiq2YjZgzwvYT48L2xpPgo8L3VsPgo8L21haW4+PC9kaXY+PHNjcmlwdD4KKGZ1bmN0' \
+            'aW9uKCl7CiAgdmFyIGRvbmU9ZmFsc2U7CiAgZnVuY3Rpb24gZmIoKXsKICAgIGlmKGRvbmUpcmV0dXJuOwogICAgdmFyIHJvb3Q9' \
+            'ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInJvb3QiKTsKICAgIGlmKCFyb290KXJldHVybjsKICAgIGlmKHJvb3QucXVlcnlTZWxl' \
+            'Y3RvcigiLmNycyIpKXJldHVybjsKICAgIGRvbmU9dHJ1ZTsKICAgIHJvb3QuaW5uZXJIVE1MPSc8ZGl2IGNsYXNzPSJjcnMiIGRp' \
+            'cj0icnRsIiBsYW5nPSJhciI+PGRpdiBjbGFzcz0iY3JzLXBnIj4nCiAgICAgKyc8bmF2IGNsYXNzPSJjcnMtcGctbmF2Ij48YSBj' \
+            'bGFzcz0iY3JzLWJ0biIgaHJlZj0iLyI+4oaQINix2KzZiNi5INmE2YTYrdmK2LfYqTwvYT4nCiAgICAgKyc8c3BhbiBjbGFzcz0i' \
+            'Y3JzLXBnLWNhbSI+PHNwYW4gY2xhc3M9ImNycy1yZWMiIGFyaWEtaGlkZGVuPSJ0cnVlIj48L3NwYW4+INmF2LPZhdmI2K0g2YjZ' \
+            'hdmF2YbZiNi5PC9zcGFuPjwvbmF2PicKICAgICArJzx2aWRlbyBjbGFzcz0iY3JzLXBnLXNjcmVlbiBjcnMtcGctdmlkZW8iIGNv' \
+            'bnRyb2xzIHBsYXlzaW5saW5lIHByZWxvYWQ9Im1ldGFkYXRhIiBwb3N0ZXI9Il9fUE9TVEVSX18iIHNyYz0iX19WSURFT19fIj48' \
+            'L3ZpZGVvPicKICAgICArJzxwIGNsYXNzPSJjcnMtbGFiZWwiPtmF2LPZhdmI2K0g2YjZhdmF2YbZiNi5IMK3IDQ6Mjgg2K/ZgtmK' \
+            '2YLYqTwvcD4nCiAgICAgKyc8aDEgY2xhc3M9ImNycy1wZy1oMSI+X19USVRMRV9fPC9oMT4nCiAgICAgKyc8cCBjbGFzcz0iY3Jz' \
+            'LXBnLWludHJvIj5fX0lOVFJPX188L3A+JwogICAgICsnPGRpdiBjbGFzcz0iY3JzLWFjdGlvbnMiPjxhIGNsYXNzPSJjcnMtYnRu' \
+            'IiBocmVmPSIvIj7Yp9mE2LHYptmK2LPZitipPC9hPjxhIGNsYXNzPSJjcnMtYnRuIiBocmVmPSIvcXVpei8iPtin2K7Yqtio2LEg' \
+            '2YbZgdiz2YM8L2E+PC9kaXY+JwogICAgICsnPC9kaXY+PC9kaXY+JzsKICB9CiAgc2V0VGltZW91dChmYiwxNTAwKTsKICB3aW5k' \
+            'b3cuYWRkRXZlbnRMaXN0ZW5lcigibG9hZCIsZnVuY3Rpb24oKXtzZXRUaW1lb3V0KGZiLDEyMDApfSk7Cn0pKCk7Cjwvc2NyaXB0' \
+            'Pgo8L2JvZHk+PC9odG1sPgoiIiIKZm9yIGssIHYgaW4gKCgiX19USVRMRV9fIiwgVElUTEUpLCAoIl9fREVTQ19fIiwgREVTQyks' \
+            'ICgiX19QT1NURVJfXyIsIFBPU1RFUiksICgiX19WSURFT19fIiwgVklERU8pLCAoIl9fSU5UUk9fXyIsIElOVFJPKSk6CiAgICBQ' \
+            'QUdFID0gUEFHRS5yZXBsYWNlKGssIHYpCgojIDEpIHRoZSBlcGlzb2RlIHBhZ2UKd3IoImVwaXNvZGUvMjQuaHRtbCIsIFBBR0Up' \
+            'CgojIDIpIHNpdGVtYXAKcyA9IHJkKCJzaXRlbWFwLnhtbCIpCm9sZCA9ICIgIDx1cmw+PGxvYz5odHRwczovL2NvbnRyb2xyb29t' \
+            'YXJhYmljLmdpdGh1Yi5pby9lcGlzb2RlLzIzPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0wNzwvbGFzdG1vZD48L3VybD5cbiIKcyA9' \
+            'IHJlcChzLCBvbGQsIG9sZCArICIgIDx1cmw+PGxvYz5odHRwczovL2NvbnRyb2xyb29tYXJhYmljLmdpdGh1Yi5pby9lcGlzb2Rl' \
+            'LzI0PC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0wOTwvbGFzdG1vZD48L3VybD5cbiIsICJzaXRlbWFwIikKd3IoInNpdGVtYXAueG1s' \
+            'IiwgcykKCiMgMykgcnVudGltZSBmYWxsYmFjayBsaXN0CnQgPSByZCgiY3JzLWVwLWZhbGxiYWNrLmpzIikKYSA9ICdbIjBTall6' \
+            'WUxfSzNzIiwi2KfZhNmB2LHZgiDYqNmK2YYg2KfZhNi02KfYtNipINmI2KfZhNmI2KfZgti5OiDYrdin2K/Yq9ipINmI2YTYpyDY' \
+            'tNio2Ycg2K3Yp9iv2KvYnyDZiNil2LLYp9mKINmF2LHYp9mC2Kgg2KfZhNmD2KfZhdmK2LHYp9iqINmK2LXZhtmR2YHZh9inIl1c' \
+            'bl07Jwp0ID0gcmVwKHQsIGEsICdbIjBTall6WUxfSzNzIiwi2KfZhNmB2LHZgiDYqNmK2YYg2KfZhNi02KfYtNipINmI2KfZhNmI' \
+            '2KfZgti5OiDYrdin2K/Yq9ipINmI2YTYpyDYtNio2Ycg2K3Yp9iv2KvYnyDZiNil2LLYp9mKINmF2LHYp9mC2Kgg2KfZhNmD2KfZ' \
+            'hdmK2LHYp9iqINmK2LXZhtmR2YHZh9inIl0sXG5bImNycy1lcDI0IiwiJyArIFRJVExFICsgJyJdXG5dOycsICJmYWxsYmFjayBs' \
+            'aXN0IikKbzEgPSAnICB2YXIgaWQ9ZVswXSx0aXRsZT1lWzFdLGxvY2FsPWlkLmluZGV4T2YoImNycy0iKT09PTA7XG4gIHZhciBp' \
+            'bWc9bG9jYWw/Ii9vZy5qcGciOiJodHRwczovL2kueXRpbWcuY29tL3ZpLyIraWQrIi9ocWRlZmF1bHQuanBnIjtcbiAgdmFyIGhy' \
+            'ZWY9bG9jYWw/Ii9lcDIyLWNvbnRyb2wtcm9vbS5tcDQiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PSIraWQ7Jwpu' \
+            'MSA9ICgnICB2YXIgaWQ9ZVswXSx0aXRsZT1lWzFdLGxvY2FsPWlkLmluZGV4T2YoImNycy0iKT09PTA7XG4nCiAgICAgICcgIHZh' \
+            'ciBNPXsiY3JzLXY2Ijp7djoiL2VwMjItY29udHJvbC1yb29tLm1wNCIsaToiL29nLmpwZyJ9LCJjcnMtZXAyNCI6e3Y6IicgKyBW' \
+            'SURFTyArICciLGk6IicgKyBQT1NURVIgKyAnIn19LG09TVtpZF18fHt9O1xuJwogICAgICAnICB2YXIgaW1nPWxvY2FsPyhtLml8' \
+            'fCIvb2cuanBnIik6Imh0dHBzOi8vaS55dGltZy5jb20vdmkvIitpZCsiL2hxZGVmYXVsdC5qcGciO1xuJwogICAgICAnICB2YXIg' \
+            'aHJlZj1sb2NhbD8obS52fHwiL2VwMjItY29udHJvbC1yb29tLm1wNCIpOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92' \
+            'PSIraWQ7JykKdCA9IHJlcCh0LCBvMSwgbjEsICJmYWxsYmFjayBidWlsZCIpCndyKCJjcnMtZXAtZmFsbGJhY2suanMiLCB0KQoK' \
+            'IyA0KSB0aGUgYXBwIGJ1bmRsZTogZXBpc29kZSBlbnRyeSwgc2VjdGlvbiwgbWVkaWEsIGFuZCB0aGUgbG9jYWwtdmlkZW8gcGF0' \
+            'aApCID0gImluZGV4LW5ldzBlOWZkMDhhLmpzIgpiID0gcmQoQikKYiA9IHJlcChiLCAnY29uc3QgX19OVz0iY3JzLXY2IjsnLCAn' \
+            'Y29uc3QgX19OVz0iY3JzLWVwMjQiLF9fTFY9eyJjcnMtdjYiOjEsImNycy1lcDI0IjoxfTsnLCAibmV3ZXN0IG1hcmtlciIpCmIg' \
+            'PSByZXAoYiwgImlzTj10LmlkPT09X19OVyIsICJpc049ISFfX0xWW3QuaWRdIiwgImVwaXNvZGUgaXNMb2NhbCIpCmIgPSByZXAo' \
+            'YiwgImhyZWY6by5pZD09PV9fTlc/IiwgImhyZWY6X19MVltvLmlkXT8iLCAiZGlhbG9nIGhyZWYiKQpiID0gcmVwKGIsICd0YXJn' \
+            'ZXQ6by5pZD09PV9fTlc/Il9zZWxmIjoiX2JsYW5rIicsICd0YXJnZXQ6X19MVltvLmlkXT8iX3NlbGYiOiJfYmxhbmsiJywgImRp' \
+            'YWxvZyB0YXJnZXQiKQpiID0gcmVwKGIsICdvLmlkIT09X19OVyYmYy5qc3hzKCJhIix7Y2xhc3NOYW1lOiJjcnMtYnRuIGNycy1i' \
+            'dG4tcHJpbWFyeSInLCAnIV9fTFZbby5pZF0mJmMuanN4cygiYSIse2NsYXNzTmFtZToiY3JzLWJ0biBjcnMtYnRuLXByaW1hcnki' \
+            'JywgImRpYWxvZyB5b3V0dWJlIGJ1dHRvbiIpCmIgPSByZXAoYiwgJ3Bvc3Rlcjphb1t0LmlkXSxzcmM6Ii9lcDIyLWNvbnRyb2wt' \
+            'cm9vbS5tcDQiJywgJ3Bvc3Rlcjphb1t0LmlkXSxzcmM6dC5pZD09PSJjcnMtZXAyNCI/IicgKyBWSURFTyArICciOiIvZXAyMi1j' \
+            'b250cm9sLXJvb20ubXA0IicsICJlcGlzb2RlIHZpZGVvIHNyYyIpCnlyID0gKCdZcj17ImNycy1lcDI0Ijp7aW50cm86IicgKyBJ' \
+            'TlRSTyArICciLHNlY3Rpb25zOlt7aDoi2YHZh9ix2LMg2KfZhNit2YTZgtipIixwOlsnICsgIiwiLmpvaW4oJyInICsgYyArICci' \
+            'JyBmb3IgYyBpbiBDSEFQVEVSUykgKyAnXX0se2g6Itin2YTZgtmI2KfYudivINmB2Yog2LPYt9ixIixwOlsiJyArIFJVTEVTICsg' \
+            'JyJdfV19LCJjcnMtdjYiOnsnKQpiID0gcmVwKGIsICdZcj17ImNycy12NiI6eycsIHlyLCAiZXBpc29kZSB0ZXh0IikKYiA9IHJl' \
+            'cChiLCAnbmFtZToi2KfZhNmB2LHZgiDYqNmK2YYg2KfZhNi02KfYtNipINmI2KfZhNmI2KfZgti5Iixub3RlOiLYo9it2K/YqyDY' \
+            'rdmE2YLYqS4iJywgJ25hbWU6Itin2YTZgdix2YIg2KjZitmGINin2YTYtNin2LTYqSDZiNin2YTZiNin2YLYuSIsbm90ZToiIics' \
+            'ICJwcmV2aW91cyBncm91cCBub3RlIikKYiA9IHJlcChiLCAnaXRlbXM6W3t0OiLYp9mE2YHYsdmCINio2YrZhiDYp9mE2LTYp9i0' \
+            '2Kkg2YjYp9mE2YjYp9mC2Lk6INit2KfYr9ir2Kkg2YjZhNinINi02KjZhyDYrdin2K/Yq9ifINmI2KXYstin2Yog2YXYsdin2YLY' \
+            'qCDYp9mE2YPYp9mF2YrYsdin2Kog2YrYtdmG2ZHZgdmH2KciLGlkOiIwU2pZellMX0szcyJ9XX1dJywKICAgICAgICAnaXRlbXM6' \
+            'W3t0OiLYp9mE2YHYsdmCINio2YrZhiDYp9mE2LTYp9i02Kkg2YjYp9mE2YjYp9mC2Lk6INit2KfYr9ir2Kkg2YjZhNinINi02KjZ' \
+            'hyDYrdin2K/Yq9ifINmI2KXYstin2Yog2YXYsdin2YLYqCDYp9mE2YPYp9mF2YrYsdin2Kog2YrYtdmG2ZHZgdmH2KciLGlkOiIw' \
+            'U2pZellMX0szcyJ9XX0se2lkOiJnIixuYW1lOiLZhdiz2YXZiNitINmI2YXZhdmG2YjYuSIsbm90ZToi2KPYrdiv2Ksg2K3ZhNmC' \
+            '2KkuIixpdGVtczpbe3Q6IicgKyBUSVRMRSArICciLGlkOiJjcnMtZXAyNCJ9XX1dJywgIm5ldyBncm91cCIpCmIgPSByZXAoYiwg' \
+            'J3tuOjYsbmFtZToi2KrYt9io2YrZgiDYudmE2Ykg2YXZiNmC2Lkg2K3ZgtmK2YLZiiIsY2FtczpbMTAsMjBdfV0nLCAne246Nixu' \
+            'YW1lOiLYqti32KjZitmCINi52YTZiSDZhdmI2YLYuSDYrdmC2YrZgtmKIixjYW1zOlsxMCwyMF19LHtuOjcsbmFtZToi2YXYs9mF' \
+            '2YjYrSDZiNmF2YXZhtmI2LkiLGNhbXM6WzI0XX1dJywgIm5ldyBzZWN0aW9uIikKYiA9IHJlcChiLCAnYW89eyIwU2pZellMX0sz' \
+            'cyI6Ii90XzBTall6WUxfSzNzLmpwZyInLCAnYW89eyJjcnMtZXAyNCI6IicgKyBQT1NURVIgKyAnIiwiMFNqWXpZTF9LM3MiOiIv' \
+            'dF8wU2pZellMX0szcy5qcGciJywgInRodW1ibmFpbCIpCmIgPSByZXAoYiwgJ3RmPXsiMFNqWXpZTF9LM3MiOiI2OjA4IicsICd0' \
+            'Zj17ImNycy1lcDI0IjoiNDoyOCIsIjBTall6WUxfSzNzIjoiNjowOCInLCAiZHVyYXRpb24iKQp3cihCLCBiKQpwcmludCgiZXAy' \
+            'NCBwdWJsaXNoOiBhbGwgcGF0Y2hlcyBhcHBsaWVkIikK' \
+            | base64 -d > /tmp/ep24.py
+          python3 /tmp/ep24.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "ep24: episode page, list entry, sitemap line, fallback entry"
+          git push
