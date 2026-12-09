@@ -1,0 +1,136 @@
+name: ep24 rules publish
+on:
+  push:
+    paths:
+      - '.github/workflows/ep24-rules-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: |
+          set -e
+          python3 - <<'PY'
+          import hashlib, pathlib, urllib.request
+
+          PDF_URL = "https://crs-quiz.surge.sh/ep24.pdf"
+          PDF_SHA = "44c3e6de10bd53d08e03fa5e4a1d44824b717b249a1b7deb57b27d29bba031f2"
+
+          data = urllib.request.urlopen(PDF_URL, timeout=180).read()
+          assert hashlib.sha256(data).hexdigest() == PDF_SHA, "pdf hash mismatch"
+          p = pathlib.Path("episodes-pdf/episode-24.pdf")
+          p.write_bytes(data)
+          print("pdf bytes", len(data))
+
+          f = pathlib.Path("crs-pdf.js")
+          s = f.read_text(encoding="utf-8")
+          a = '"المراقبة في المناجم والمواقع الحساسة"];'
+          assert s.count(a) == 1, "T anchor"
+          s = s.replace(a, '"المراقبة في المناجم والمواقع الحساسة","المسموح والممنوع جوّه غرفة التحكم"];')
+          b = "n>=1&&n<=23?"
+          assert s.count(b) == 1, "bound anchor"
+          s = s.replace(b, "n>=1&&n<=24?")
+          f.write_text(s, encoding="utf-8")
+          print("crs-pdf ok")
+
+          q = pathlib.Path("quiz/index.html")
+          h = q.read_text(encoding="utf-8")
+          assert "q-r1.mp4" not in h, "already patched"
+          anchor = '  <section class="note">'
+          assert h.count(anchor) == 1, "note anchor"
+          SECTION = """  <div class="sech"><h2>تسع قواعد الحلقة ٢٤</h2><em>9 فيديوهات</em></div>
+            <section class="grid" id="grid24">
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ١: الدخول">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r1.jpg" data-src="https://crs-quiz.surge.sh/q-r1.mp4"></video>
+                  <span class="num">01</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ١: الدخول</b><small>سؤال واحد · 15 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٢: الشاشات ليه">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r2.jpg" data-src="https://crs-quiz.surge.sh/q-r2.mp4"></video>
+                  <span class="num">02</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٢: الشاشات ليه</b><small>سؤال واحد · 14 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٣: الموبايل والتصوير">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r3.jpg" data-src="https://crs-quiz.surge.sh/q-r3.mp4"></video>
+                  <span class="num">03</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٣: الموبايل والتصوير</b><small>سؤال واحد · 15 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٤: التسجيلات">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r4.jpg" data-src="https://crs-quiz.surge.sh/q-r4.mp4"></video>
+                  <span class="num">04</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٤: التسجيلات</b><small>سؤال واحد · 14 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٥: الكلام عن الحادثة">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r5.jpg" data-src="https://crs-quiz.surge.sh/q-r5.mp4"></video>
+                  <span class="num">05</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٥: الكلام عن الحادثة</b><small>سؤال واحد · 15 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٦: اتخاذ قرار">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r6.jpg" data-src="https://crs-quiz.surge.sh/q-r6.mp4"></video>
+                  <span class="num">06</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٦: اتخاذ قرار</b><small>سؤال واحد · 15 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٧: إيقاف العمل">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r7.jpg" data-src="https://crs-quiz.surge.sh/q-r7.mp4"></video>
+                  <span class="num">07</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٧: إيقاف العمل</b><small>سؤال واحد · 12 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٨: المشغّل نفسه">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r8.jpg" data-src="https://crs-quiz.surge.sh/q-r8.mp4"></video>
+                  <span class="num">08</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٨: المشغّل نفسه</b><small>سؤال واحد · 13 ثانية</small></div>
+              </article>
+              <article class="card live">
+                <button class="ph" type="button" aria-label="تشغيل: القاعدة ٩: تسليم الشيفت">
+                  <video class="v" playsinline preload="none" poster="https://crs-quiz.surge.sh/q-r9.jpg" data-src="https://crs-quiz.surge.sh/q-r9.mp4"></video>
+                  <span class="num">09</span>
+                  <span class="play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></span>
+                </button>
+                <div class="cap"><b>القاعدة ٩: تسليم الشيفت</b><small>سؤال واحد · 13 ثانية</small></div>
+              </article>
+            </section>
+
+          """
+          h = h.replace(anchor, SECTION + anchor)
+          old = 'var n=document.querySelectorAll(".card").length, live=document.querySelectorAll(".card.live").length;'
+          assert h.count(old) == 1, "count anchor"
+          h = h.replace(old, 'var G=document.getElementById("grid"), n=G.querySelectorAll(".card").length, live=G.querySelectorAll(".card.live").length;')
+          NOTE = "ونفس التمانية موجودين كمان جوه التطبيق تحت «اختبر نفسك»."
+          assert h.count(NOTE) == 1, "note text anchor"
+          h = h.replace(NOTE, NOTE + " وتحتهم تسع فيديوهات للحلقة ٢٤، كل قاعدة لوحدها بسؤال واحد.")
+          q.write_text(h, encoding="utf-8")
+          print("quiz ok", len(h))
+          PY
+          git rm -q .github/workflows/ep24-rules-publish.yml
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git commit -m "ep24: episode 24 PDF in the panel, nine rule quizzes on the quiz page"
+          git push
