@@ -1,0 +1,63 @@
+name: ep24 quiz publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ep24-quiz-publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the three ep24 quizzes to the quiz page
+        run: |
+          set -euo pipefail
+          printf %s \
+            'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KaW1wb3J0IGlvLCBzeXMKCmRlZiByZChwKToKICAgIHdpdGggaW8ub3BlbihwLCBlbmNv' \
+            'ZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIHJldHVybiBmLnJlYWQoKQoKZGVmIHdyKHAsIHMpOgogICAgd2l0aCBpby5vcGVu' \
+            'KHAsICJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgICAgICBmLndyaXRlKHMpCgpkZWYgcmVwKHMsIG9sZCwgbmV3LCBs' \
+            'YWJlbCk6CiAgICBuID0gcy5jb3VudChvbGQpCiAgICBpZiBuICE9IDE6CiAgICAgICAgc3lzLmV4aXQoImFuY2hvciBmYWlsZWQ6' \
+            'ICVzIChjb3VudD0lZCkiICUgKGxhYmVsLCBuKSkKICAgIHJldHVybiBzLnJlcGxhY2Uob2xkLCBuZXcpCgpRID0gWwogICAgKCJx' \
+            'Ni1yb29tLXNpdHVhdGlvbnMiLCAi2KrZhNin2Kog2YXZiNin2YLZgSDZhdmGINis2YjZhyDYp9mE2LrYsdmB2KkiLCAiMzciKSwK' \
+            'ICAgICgicTctcmVjb3JkaW5nLWVzY2FsYXRpb24iLCAi2KfZhNiq2LPYrNmK2YQg2YjYp9mE2KrYtdi52YrYryIsICIzOCIpLAog' \
+            'ICAgKCJxOC1zdG9wLWZvY3VzLWhhbmRvdmVyIiwgItin2YTYpdmK2YLYp9mBINmI2KfZhNiq2LHZg9mK2LIg2YjYp9mE2KrYs9mE' \
+            '2YrZhSIsICIzMSIpLApdClBMQVkgPSAoJzxzcGFuIGNsYXNzPSJwbGF5Ij48aT48c3ZnIHZpZXdCb3g9IjAgMCAyNCAyNCIgYXJp' \
+            'YS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik04IDV2MTRsMTEtN3oiLz48L3N2Zz48L2k+PC9zcGFuPicpCmNhcmRzID0gIiIKZm9y' \
+            'IGksIChzbHVnLCB0aXRsZSwgc2VjcykgaW4gZW51bWVyYXRlKFEpOgogICAgbnVtID0gIiUwMmQiICUgKDYgKyBpKQogICAgY2Fy' \
+            'ZHMgKz0gKCcgICAgPGFydGljbGUgY2xhc3M9ImNhcmQgbGl2ZSI+XG4nCiAgICAgICAgICAgICAgJyAgICAgIDxidXR0b24gY2xh' \
+            'c3M9InBoIiB0eXBlPSJidXR0b24iIGFyaWEtbGFiZWw9Itiq2LTYutmK2YQ6ICcgKyB0aXRsZSArICciPlxuJwogICAgICAgICAg' \
+            'ICAgICcgICAgICAgIDx2aWRlbyBjbGFzcz0idiIgcGxheXNpbmxpbmUgcHJlbG9hZD0ibm9uZSIgcG9zdGVyPSJodHRwczovL2Ny' \
+            'cy1xdWl6LnN1cmdlLnNoLycgKyBzbHVnICsgJy5qcGciIGRhdGEtc3JjPSJodHRwczovL2Nycy1xdWl6LnN1cmdlLnNoLycgKyBz' \
+            'bHVnICsgJy5tcDQiPjwvdmlkZW8+XG4nCiAgICAgICAgICAgICAgJyAgICAgICAgPHNwYW4gY2xhc3M9Im51bSI+JyArIG51bSAr' \
+            'ICc8L3NwYW4+XG4nCiAgICAgICAgICAgICAgJyAgICAgICAgJyArIFBMQVkgKyAnXG4nCiAgICAgICAgICAgICAgJyAgICAgIDwv' \
+            'YnV0dG9uPlxuJwogICAgICAgICAgICAgICcgICAgICA8ZGl2IGNsYXNzPSJjYXAiPjxiPicgKyB0aXRsZSArICc8L2I+PHNtYWxs' \
+            'PjMg2KPYs9im2YTYqSDCtyAnICsgc2VjcyArICcg2KvYp9mG2YrYqTwvc21hbGw+PC9kaXY+XG4nCiAgICAgICAgICAgICAgJyAg' \
+            'ICA8L2FydGljbGU+XG4nKQoKcCA9ICJxdWl6L2luZGV4Lmh0bWwiCnMgPSByZChwKQphbmNob3IgPSAnICAgICAgPGRpdiBjbGFz' \
+            'cz0iY2FwIj48Yj7Yrti12YjYtdmK2Kkg2KfZhNi52KfZhdmE2YrZhjwvYj48c21hbGw+MyDYo9iz2KbZhNipIMK3IDMzINir2KfZ' \
+            'htmK2Kk8L3NtYWxsPjwvZGl2PlxuICAgIDwvYXJ0aWNsZT5cbiAgPC9zZWN0aW9uPicKcyA9IHJlcChzLCBhbmNob3IsIGFuY2hv' \
+            'ci5yZXBsYWNlKCIgIDwvc2VjdGlvbj4iLCBjYXJkcyArICIgIDwvc2VjdGlvbj4iKSwgImdyaWQgZW5kIikKaWYgcy5jb3VudCgi' \
+            '2K7Zhdiz2Kkg2YHZitiv2YrZiNmH2KfYqiDZg9mEINmK2YjZhSIpICE9IDI6CiAgICBzeXMuZXhpdCgiYW5jaG9yIGZhaWxlZDog' \
+            'ZGFpbHkgY291bnQgKGNvdW50PSVkKSIgJSBzLmNvdW50KCLYrtmF2LPYqSDZgdmK2K/ZitmI2YfYp9iqINmD2YQg2YrZiNmFIikp' \
+            'CnMgPSBzLnJlcGxhY2UoItiu2YXYs9ipINmB2YrYr9mK2YjZh9in2Kog2YPZhCDZitmI2YUiLCAi2KrZhdin2YbZitipINmB2YrY' \
+            'r9mK2YjZh9in2Kog2YPZhCDZitmI2YUiKQpzID0gcmVwKHMsICI8c3Bhbj41INmB2YrYr9mK2YjZh9in2Kog2YrZiNmF2YrZi9in' \
+            'PC9zcGFuPiIsICI8c3Bhbj44INmB2YrYr9mK2YjZh9in2Kog2YrZiNmF2YrZi9inPC9zcGFuPiIsICJjaGlwIGNvdW50IikKcyA9' \
+            'IHJlcChzLCAi2YjZhtmB2LMg2KfZhNiu2YXYs9ipINmF2YjYrNmI2K/ZitmGINmD2YXYp9mGINis2YjZhyDYp9mE2KrYt9io2YrZ' \
+            'giIsICLZiNmG2YHYsyDYp9mE2KrZhdin2YbZitipINmF2YjYrNmI2K/ZitmGINmD2YXYp9mGINis2YjZhyDYp9mE2KrYt9io2YrZ' \
+            'giIsICJub3RlIGNvdW50IikKd3IocCwgcykKcHJpbnQoImVwMjQgcXVpeiBwYWdlOiB0aHJlZSBjYXJkcyBhZGRlZCIpCg==' \
+            | base64 -d > /tmp/quiz24.py
+          python3 /tmp/quiz24.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "ep24: add the three new quizzes to the quiz page"
+          git push
