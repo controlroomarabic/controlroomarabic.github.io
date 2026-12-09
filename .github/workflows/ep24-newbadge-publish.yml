@@ -1,0 +1,89 @@
+name: ep24 new badge and follow row
+on:
+  push:
+    paths:
+      - '.github/workflows/ep24-newbadge-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          set -e
+          python3 - <<'PY'
+          import base64, pathlib
+
+          q = pathlib.Path("quiz/index.html")
+          h = q.read_text(encoding="utf-8")
+          assert "newb" not in h, "quiz already patched"
+
+          start = h.index('id="grid24"')
+          end = h.index("</section>", start)
+          seg = h[start:end]
+          marker = '<article class="card live">'
+          n = seg.count(marker)
+          assert n == 9, "card count %d" % n
+
+          badge = '\n              <span class="newb">\u062c\u062f\u064a\u062f</span>'
+          last = seg.rindex(marker) + len(marker)
+          seg2 = seg[:last] + badge + seg[last:]
+          h = h[:start] + seg2 + h[end:]
+
+          css = ("#grid24 .card{position:relative}\n"
+                 ".grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}\n"
+                 ".grid .cap{padding:6px 6px 8px;min-height:0;gap:1px}\n"
+                 ".grid .cap b{font-size:11px;line-height:1.35}\n"
+                 ".grid .cap small{font-size:10px}\n"
+                 ".grid .num{top:8px;inset-inline-start:8px;font-size:10px;padding:0 6px;line-height:17px}\n"
+                 ".newb{position:absolute;top:8px;inset-inline-end:8px;z-index:3;font-size:10px;"
+                 "font-weight:800;color:#1a1200;background:var(--gold);border-radius:6px;"
+                 "padding:0 6px;line-height:17px}\n")
+          assert h.count("</style>") == 1, "quiz style anchor"
+          h = h.replace("</style>", css + "</style>")
+          q.write_text(h, encoding="utf-8")
+          print("quiz patched, badges:", h.count('class="newb"'))
+
+          i = pathlib.Path("index.html")
+          t = i.read_text(encoding="utf-8")
+          assert "crs-socrow" not in t, "index already patched"
+          assert t.count("</head>") == 1, "head anchor"
+          assert t.count("</body>") == 1, "body anchor"
+          follow = ("<style id=\"crs-socrow\">\n"
+                    "#follow{display:flex;align-items:center;gap:8px;margin:6px 0 4px;padding:4px 0}\n"
+                    "#follow h2{display:none}\n"
+                    "#follow .crs-label{margin:0;font-size:12px;font-weight:800;white-space:nowrap;flex:0 0 auto}\n"
+                    "#follow .crs-social{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0;padding:0;"
+                    "flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto}\n"
+                    "#follow .crs-soc{flex:0 1 auto;display:inline-flex;flex-direction:row;align-items:center;"
+                    "justify-content:center;padding:5px 8px;border-radius:999px;min-height:0;line-height:1.1;"
+                    "white-space:nowrap;text-align:center}\n"
+                    "#follow .crs-soc strong{font-size:11px;font-weight:700}\n"
+                    "#follow .crs-soc span{display:none}\n"
+                    "#follow .crs-soc .crs-arrow{display:none}\n"
+                    "#follow + .crs-sec{margin-top:8px}\n"
+                    ".crs-welcome{padding-top:26px!important;padding-bottom:16px!important}\n"
+                    ".crs-sec{padding-top:18px!important;padding-bottom:4px!important;margin-top:10px!important}\n"
+                    ".crs-sec h2{margin-top:0!important;margin-bottom:6px!important}\n"
+                    ".crs-sec .crs-p{margin-top:4px!important;margin-bottom:4px!important}\n"
+                    "#start{margin-top:12px!important;padding-top:10px!important}\n"
+                    "#shorts{margin-bottom:0!important}\n"
+                    "main{padding-bottom:10px!important}\n"
+                    "</style>\n")
+          t = t.replace("</head>", follow + "</head>")
+          t = t.replace("</body>", '<script src="/crs-ep24-shorts.js" defer></script>\n</body>')
+          i.write_text(t, encoding="utf-8")
+          print("index patched")
+
+          js = base64.b64decode("KGZ1bmN0aW9uKCl7CiAgdmFyIFJFRUxTPVtbIjAxIiwiXHUwNjI3XHUwNjQ0XHUwNjQ1XHUwNjQ4XHUwNjI4XHUwNjI3XHUwNjRhXHUwNjQ0IFx1MDY0OFx1MDYyN1x1MDY0NFx1MDYyYVx1MDYzNVx1MDY0OFx1MDY0YVx1MDYzMSIsIjFVZlZsSmhRelpwMUI4d3RBU1YyVk9nTklJMm1DcmVIQiJdLFsiMDIiLCJcdTA2MjVcdTA2NGFcdTA2NDJcdTA2MjdcdTA2NDEgXHUwNjI3XHUwNjQ0XHUwNjM5XHUwNjQ1XHUwNjQ0IiwiMW5YNlEySVlqQmkxajVKRV9aYkhBSWhBOWdqa2hiUFJ3Il0sWyIwMyIsIlx1MDYyN1x1MDY0NFx1MDY0NVx1MDYzNFx1MDYzYVx1MDY1MVx1MDY0NCBcdTA2NDZcdTA2NDFcdTA2MzNcdTA2NDciLCIxcFBkMUNJM1BUOXhJTUZ2ekVwcDZxTUI4dTcydTFoNzciXSxbIjA0IiwiXHUwNjJhXHUwNjMzXHUwNjQ0XHUwNjRhXHUwNjQ1IFx1MDYyN1x1MDY0NFx1MDYzNFx1MDY0YVx1MDY0MVx1MDYyYSIsIjFIUGJhUnlGV2dVbUZDOGFyNk1WQXlCUXNpaWlNY3c3RSJdXTsKICBmdW5jdGlvbiBydW4oKXsKICAgIHZhciBzZWM9ZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInNob3J0cyIpOwogICAgaWYoIXNlY3x8c2VjLmdldEF0dHJpYnV0ZSgiZGF0YS1lcDI0Iik9PT0iMSIpcmV0dXJuOwogICAgdmFyIGdyaWQ9bnVsbCxraWRzPXNlYy5xdWVyeVNlbGVjdG9yQWxsKCJkaXYiKTsKICAgIGZvcih2YXIgaT0wO2k8a2lkcy5sZW5ndGg7aSsrKXtpZihraWRzW2ldLnN0eWxlJiZraWRzW2ldLnN0eWxlLmRpc3BsYXk9PT0iZ3JpZCIpe2dyaWQ9a2lkc1tpXTticmVha319CiAgICBpZighZ3JpZClyZXR1cm47CiAgICBncmlkLnN0eWxlLmdyaWRUZW1wbGF0ZUNvbHVtbnM9InJlcGVhdCg0LG1pbm1heCgwLDFmcikpIjsKICAgIGdyaWQuc3R5bGUuZ2FwPSI4cHgiOwogICAgdmFyIGZyYWc9ZG9jdW1lbnQuY3JlYXRlRG9jdW1lbnRGcmFnbWVudCgpOwogICAgUkVFTFMuZm9yRWFjaChmdW5jdGlvbihyKXsKICAgICAgdmFyIHU9Imh0dHBzOi8vZHJpdmUuZ29vZ2xlLmNvbS9maWxlL2QvIityWzJdKyIvdmlldyI7CiAgICAgIHZhciBjYXJkPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImRpdiIpOwogICAgICBjYXJkLnN0eWxlLmNzc1RleHQ9ImJhY2tncm91bmQ6dmFyKC0tY3JzLXBhbmVsKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWNycy1saW5lKTtib3JkZXItcmFkaXVzOjZweDtvdmVyZmxvdzpoaWRkZW47cG9zaXRpb246cmVsYXRpdmUiOwogICAgICB2YXIgYT1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCJhIik7CiAgICAgIGEuaHJlZj11O2EudGFyZ2V0PSJfYmxhbmsiO2EucmVsPSJub29wZW5lciI7CiAgICAgIGEuc3R5bGUuY3NzVGV4dD0iZGlzcGxheTpibG9jaztwb3NpdGlvbjpyZWxhdGl2ZSI7CiAgICAgIHZhciBpbWc9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiaW1nIik7CiAgICAgIGltZy5zcmM9Imh0dHBzOi8vY29udHJvbHJvb20tYXBwLnN1cmdlLnNoL2VwMjQtciIrclswXS5yZXBsYWNlKC9eMC8sIiIpKyIuanBnIjsKICAgICAgaW1nLmFsdD0iIjtpbWcubG9hZGluZz0ibGF6eSI7CiAgICAgIGltZy5zdHlsZS5jc3NUZXh0PSJkaXNwbGF5OmJsb2NrO3dpZHRoOjEwMCU7YXNwZWN0LXJhdGlvOjkvMTY7b2JqZWN0LWZpdDpjb3ZlcjtiYWNrZ3JvdW5kOiMwMDAiOwogICAgICBhLmFwcGVuZENoaWxkKGltZyk7Y2FyZC5hcHBlbmRDaGlsZChhKTsKICAgICAgdmFyIGI9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic3BhbiIpOwogICAgICBiLnRleHRDb250ZW50PSJcdTA2MmNcdTA2MmZcdTA2NGFcdTA2MmYiOwogICAgICBiLnN0eWxlLmNzc1RleHQ9InBvc2l0aW9uOmFic29sdXRlO3RvcDo4cHg7aW5zZXQtaW5saW5lLWVuZDo4cHg7ei1pbmRleDoyO2ZvbnQtd2VpZ2h0OjgwMDtmb250LXNpemU6MTBweDtiYWNrZ3JvdW5kOiNmZmI1NDc7Y29sb3I6IzA1MDgwYTtib3JkZXItcmFkaXVzOjZweDtwYWRkaW5nOjFweCA2cHg7bGluZS1oZWlnaHQ6MTdweCI7CiAgICAgIGNhcmQuYXBwZW5kQ2hpbGQoYik7CiAgICAgIHZhciBjYXA9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiZGl2Iik7CiAgICAgIGNhcC50ZXh0Q29udGVudD1yWzFdOwogICAgICBjYXAuc3R5bGUuY3NzVGV4dD0icGFkZGluZzo2cHg7Zm9udC13ZWlnaHQ6NjAwO2ZvbnQtc2l6ZToxMXB4O2xpbmUtaGVpZ2h0OjEuMzU7Y29sb3I6I2U4ZjFmMiI7CiAgICAgIGNhcmQuYXBwZW5kQ2hpbGQoY2FwKTsKICAgICAgdmFyIG9wZW49ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYSIpOwogICAgICBvcGVuLmhyZWY9dTtvcGVuLnRhcmdldD0iX2JsYW5rIjtvcGVuLnJlbD0ibm9vcGVuZXIiO29wZW4udGV4dENvbnRlbnQ9Ilx1MDY0NVx1MDYzNFx1MDYyN1x1MDY0N1x1MDYyZlx1MDYyOSI7CiAgICAgIG9wZW4uc3R5bGUuY3NzVGV4dD0iZGlzcGxheTpibG9jazttYXJnaW46MCA2cHggOHB4O3BhZGRpbmc6NnB4IDA7dGV4dC1hbGlnbjpjZW50ZXI7Zm9udC13ZWlnaHQ6NzAwO2ZvbnQtc2l6ZToxMXB4O2JvcmRlci1yYWRpdXM6OHB4O2JhY2tncm91bmQ6I2ZmYjU0Nztjb2xvcjojMDUwODBhO3RleHQtZGVjb3JhdGlvbjpub25lIjsKICAgICAgY2FyZC5hcHBlbmRDaGlsZChvcGVuKTsKICAgICAgZnJhZy5hcHBlbmRDaGlsZChjYXJkKTsKICAgIH0pOwogICAgZ3JpZC5pbnNlcnRCZWZvcmUoZnJhZyxncmlkLmZpcnN0Q2hpbGQpOwogICAgc2VjLnNldEF0dHJpYnV0ZSgiZGF0YS1lcDI0IiwiMSIpOwogIH0KICBpZihkb2N1bWVudC5yZWFkeVN0YXRlIT09ImxvYWRpbmciKXNldFRpbWVvdXQocnVuLDcwMCk7CiAgZWxzZSBkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJET01Db250ZW50TG9hZGVkIixmdW5jdGlvbigpe3NldFRpbWVvdXQocnVuLDcwMCl9KTsKfSkoKTsK").decode("utf-8")
+
+          pathlib.Path("crs-ep24-shorts.js").write_text(js, encoding="utf-8")
+          print("shorts js written")
+          PY
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add quiz/index.html index.html crs-ep24-shorts.js
+          git commit -m "quiz: four across with new badge on the latest; follow row as small tabs; ep24 shorts in the shorts row"
+          git push
