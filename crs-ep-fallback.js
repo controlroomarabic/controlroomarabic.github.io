@@ -22,7 +22,8 @@ var E=[
 ["htlMIRxM5_8","البوابات وقت الذروة: الدخول والخروج"],
 ["xN9gIB38Fmg","الإنذارات الكاذبة والطوارئ"],
 ["crs-v6","من المخالفة للتقرير: خمس خطوات في غرفة التحكم"],
-["0SjYzYL_K3s","الفرق بين الشاشة والواقع: حادثة ولا شبه حادث؟ وإزاي مراقب الكاميرات يصنّفها"]
+["0SjYzYL_K3s","الفرق بين الشاشة والواقع: حادثة ولا شبه حادث؟ وإزاي مراقب الكاميرات يصنّفها"],
+["crs-ep24","المسموح والممنوع جوّه غرفة التحكم | ٩ قواعد بتشتغل بجد"]
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function rendered(root){
@@ -33,8 +34,9 @@ function rendered(root){
 function build(n){
   var e=E[n-1];if(!e)return false;
   var id=e[0],title=e[1],local=id.indexOf("crs-")===0;
-  var img=local?"/og.jpg":"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
-  var href=local?"/ep22-control-room.mp4":"https://www.youtube.com/watch?v="+id;
+  var M={"crs-v6":{v:"/ep22-control-room.mp4",i:"/og.jpg"},"crs-ep24":{v:"https://crs-quiz.surge.sh/ep24.mp4",i:"https://crs-quiz.surge.sh/ep24.jpg"}},m=M[id]||{};
+  var img=local?(m.i||"/og.jpg"):"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+  var href=local?(m.v||"/ep22-control-room.mp4"):"https://www.youtube.com/watch?v="+id;
   var label=local?"شغّل الفيديو":"شغّل على يوتيوب";
   var root=document.getElementById("root");
   if(!root)return false;
