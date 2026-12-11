@@ -50,6 +50,20 @@ else:
                  'target:"_blank",rel:"noopener noreferrer",children:"إنستجرام"})')
     b = rep(b, old, new, "footer instagram")
 
+# 1b) the /episode/N page itself: it skipped the youtube row for local-video episodes
+if 'isN?(t.id==="crs-ep24"' in b:
+    print("skip: episode page youtube row already patched")
+else:
+    old = ('!isN&&c.jsx("div",{className:"crs-actions",children:c.jsxs("a",'
+           '{className:"crs-btn crs-btn-primary",href:i,target:"_blank",'
+           'rel:"noopener noreferrer",children:["شغّل على يوتيوب ",c.jsx(Ne,{})]})})')
+    new = ('c.jsx("div",{className:"crs-actions",children:c.jsxs("a",'
+           '{className:"crs-btn crs-btn-primary",href:isN?'
+           '(t.id==="crs-ep24"?"https://www.youtube.com/watch?v=xkyNhYTGUWk":'
+           '"https://www.youtube.com/watch?v=DHn0WDUIi-w"):i,target:"_blank",'
+           'rel:"noopener noreferrer",children:["شغّل على يوتيوب ",c.jsx(Ne,{})]})})')
+    b = rep(b, old, new, "episode page youtube row")
+
 wr(B, b)
 print("bundle patched")
 
