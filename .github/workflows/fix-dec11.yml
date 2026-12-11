@@ -1,0 +1,32 @@
+name: fix dec11
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-dec11.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the script at tools/fix-dec11.py
+        run: |
+          set -euo pipefail
+          if [ -f tools/tools/tools/fix-dec11.py ]; then
+            git mv tools/tools/tools/fix-dec11.py tools/fix-dec11.py
+            rmdir tools/tools/tools tools/tools 2>/dev/null || true
+          fi
+          ls -l tools
+      - name: Apply the fixes
+        run: python3 tools/fix-dec11.py
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "ep22/ep24 youtube button, footer instagram, shorts links and tiktok, app-data.json, pdf list"
+          git push
