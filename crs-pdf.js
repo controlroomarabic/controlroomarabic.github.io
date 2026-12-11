@@ -88,7 +88,9 @@ jump();window.addEventListener("hashchange",jump);
   var items=[
     {title:"إمتى الملاحظة تبقى اشتباه؟",youtube:"https://www.youtube.com/shorts/BYx3bEaMiQE",linkedin:"https://www.linkedin.com/feed/update/urn:li:activity:7535210941429460992/"},
     {title:"المراقبة مش تفتيش. ما نظلمش حد.",youtube:"https://www.youtube.com/shorts/NLH2SAKIQfk",linkedin:"https://www.linkedin.com/feed/update/urn:li:ugcPost:7534740717819187201/"},
-    {title:"جملة واحدة بتحوّل ملاحظتك لإجراء.",youtube:"https://www.youtube.com/shorts/3T3dwzWfTew",linkedin:"https://www.linkedin.com/feed/update/urn:li:ugcPost:7535429391800119296/"}
+    {title:"جملة واحدة بتحوّل ملاحظتك لإجراء.",youtube:"https://www.youtube.com/shorts/3T3dwzWfTew",linkedin:"https://www.linkedin.com/feed/update/urn:li:ugcPost:7535429391800119296/"},
+    {title:"الإنذار مش صوت، الإنذار خط وزمن.",youtube:"https://www.youtube.com/shorts/P6i0yRDvQcQ"},
+    {title:"قبل ما تتحرك من مكانك، صنّف الإنذار.",youtube:"https://www.youtube.com/shorts/Dryi_DwDwDA"}
   ];
   function addLinks(){
     var section=document.getElementById("shorts");
@@ -103,7 +105,7 @@ jump();window.addEventListener("hashchange",jump);
       row.setAttribute("data-shorts-platform-links","");
       row.setAttribute("dir","rtl");
       row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px";
-      [["يوتيوب",item.youtube],["لينكد إن",item.linkedin]].forEach(function(link){
+      [["يوتيوب",item.youtube],["لينكد إن",item.linkedin],["تيك توك","https://www.tiktok.com/@control.room.arab"]].forEach(function(link){if(!link[1])return;
         var a=document.createElement("a");
         a.textContent=link[0];
         a.href=link[1];

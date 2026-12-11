@@ -21,9 +21,9 @@ var E=[
 ["Y_ZwAz_qSlg","تأمين المساحات المفتوحة"],
 ["htlMIRxM5_8","البوابات وقت الذروة: الدخول والخروج"],
 ["xN9gIB38Fmg","الإنذارات الكاذبة والطوارئ"],
-["crs-v6","من المخالفة للتقرير: خمس خطوات في غرفة التحكم"],
+["crs-v6","من المخالفة للتقرير: خمس خطوات في غرفة التحكم","DHn0WDUIi-w"],
 ["0SjYzYL_K3s","الفرق بين الشاشة والواقع: حادثة ولا شبه حادث؟ وإزاي مراقب الكاميرات يصنّفها"],
-["crs-ep24","المسموح والممنوع جوّه غرفة التحكم | ٩ قواعد بتشتغل بجد"]
+["crs-ep24","المسموح والممنوع جوّه غرفة التحكم | ٩ قواعد بتشتغل بجد","xkyNhYTGUWk"]
 ];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function rendered(root){
@@ -38,6 +38,7 @@ function build(n){
   var img=local?(m.i||"/og.jpg"):"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
   var href=local?(m.v||"/ep22-control-room.mp4"):"https://www.youtube.com/watch?v="+id;
   var label=local?"شغّل الفيديو":"شغّل على يوتيوب";
+  var yt=(local&&e[2])?("https://www.youtube.com/watch?v="+e[2]):"";
   var root=document.getElementById("root");
   if(!root)return false;
   root.innerHTML='<div style="max-width:720px;margin:0 auto;padding:22px 16px 44px;font-family:Cairo,system-ui,-apple-system,Tahoma,Arial,sans-serif;color:#e8f1f2;background:#05080a;min-height:100vh;box-sizing:border-box">'
@@ -48,6 +49,7 @@ function build(n){
    +'<p style="margin:0 0 6px;font-size:12.5px;font-weight:700;color:#ffb547">الحلقة '+n+'</p>'
    +'<h1 style="margin:0 0 14px;font-size:21px;line-height:1.55;font-weight:800">'+esc(title)+'</h1>'
    +'<a href="'+esc(href)+'" style="display:inline-block;background:#ffb547;color:#1a1200;font-weight:800;font-size:15px;padding:12px 20px;border-radius:12px;text-decoration:none">'+label+'</a>'
+   +(yt?'<a href="'+esc(yt)+'" target="_blank" rel="noopener" style="display:inline-block;margin-inline-start:8px;border:1px solid #4fd8e8;color:#4fd8e8;font-weight:800;font-size:15px;padding:11px 18px;border-radius:12px;text-decoration:none">شغّل على يوتيوب</a>':'')
    +'</div></div>'
    +'<p style="margin:16px 0 0;font-size:12.5px;color:#6f8489;line-height:1.9">لو الفيديو مش ظاهر هنا، اضغط الزرار وتشوفه على يوتيوب.</p>'
    +'</div>';
