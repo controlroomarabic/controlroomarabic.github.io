@@ -64,6 +64,15 @@ else:
            'rel:"noopener noreferrer",children:["شغّل على يوتيوب ",c.jsx(Ne,{})]})})')
     b = rep(b, old, new, "episode page youtube row")
 
+# 8) the links hub itself in the footer row
+if 'href:"/links/"' in b:
+    print("skip: footer links hub already patched")
+else:
+    old = ('c.jsx("a",{href:"https://www.instagram.com/control.room.arabic/",'
+           'target:"_blank",rel:"noopener noreferrer",children:"إنستجرام"})')
+    new = old + ',c.jsx("a",{href:"/links/",children:"كل المنصات"})'
+    b = rep(b, old, new, "footer links hub")
+
 wr(B, b)
 print("bundle patched")
 
