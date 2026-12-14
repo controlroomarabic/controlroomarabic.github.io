@@ -189,4 +189,19 @@ else:
     wr("app-data.json", json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print("app-data.json written, episodes:", nep, "shorts:", len(out["shorts"]))
 
+# 9) the mishkah site in the channel sitemap
+import xml.etree.ElementTree as ET
+SM = "sitemap.xml"
+sm = rd(SM)
+if "controlroomarabic.github.io/mishkah/" in sm:
+    print("skip: mishkah already in the sitemap")
+else:
+    if sm.count("</urlset>") != 1:
+        sys.exit("sitemap anchor failed")
+    entry = ('  <url><loc>https://controlroomarabic.github.io/mishkah/</loc>'
+             '<lastmod>2026-12-14</lastmod></url>\n')
+    sm = sm.replace("</urlset>", entry + "</urlset>", 1)
+    wr(SM, sm)
+    print("sitemap entries now:", len(list(ET.fromstring(sm))))
+
 print("done")
