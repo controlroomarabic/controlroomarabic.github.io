@@ -1,0 +1,53 @@
+name: links mishkah card
+on:
+  push:
+    paths:
+      - '.github/workflows/links-mishkah.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the Mishkah card to the links page
+        run: |
+          python3 - <<'PY'
+          import sys
+          p = 'links/index.html'
+          s = open(p, encoding='utf-8').read()
+          if 'data-id="mishkah"' in s:
+              print('already present')
+              sys.exit(0)
+          lines = [
+              '    <li class="card" data-id="mishkah">',
+              '      <a class="row" href="https://controlroomarabic.github.io/mishkah/" target="_blank" rel="noopener">',
+              '        <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="#5fd6a3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 17.3V11.5a4.8 4.8 0 0 1 9.6 0v5.8"/><path d="M5.6 17.3h12.8"/></g><path d="M12 10.9c1.4 1.2 2.2 2.3 2.2 3.5a2.2 2.2 0 0 1-4.4 0c0-1.1.8-2.3 2.2-3.5Z" fill="#e8c46a"/></svg></span>',
+              '        <span class="tx"><b>مشكاة</b><small>القرآن الكريم</small></span>',
+              '      </a>',
+              '      <button class="qrbtn" type="button" data-url="https://controlroomarabic.github.io/mishkah/" data-name="مشكاة" aria-label="تكبير رمز QR: مشكاة">',
+              '        <canvas width="1" height="1" aria-hidden="true"></canvas>',
+              '      </button>',
+              '    </li>',
+          ]
+          card = '\n'.join(lines) + '\n'
+          anchor = '  </ul>\n  <footer>'
+          if anchor not in s:
+              print('anchor missing')
+              sys.exit(1)
+          s = s.replace(anchor, card + anchor, 1)
+          if '"mishkah":' not in s:
+              s = s.replace('  var LOGOS = {\n', '  var LOGOS = {\n    "mishkah": "https://controlroomarabic.github.io/mishkah/assets/icons/icon-192.png",\n', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched to', len(s), 'bytes')
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "links: add the Mishkah card"
+          git push
