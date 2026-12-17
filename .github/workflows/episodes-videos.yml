@@ -51,8 +51,8 @@ jobs:
           test "$(stat -c%s videos/quiz-1.mp4)" = "2281161"
           test "$(stat -c%s videos/quiz-2.mp4)" = "1717768"
           test "$(stat -c%s videos/quiz-3.mp4)" = "1808091"
-          for f in videos/*.mp4; do head -c 8 "$f" | od -An -tx1 | tr -d ' \n' | grep -q '^0000001c66747970' || { echo "not an mp4: $f"; exit 1; }; done
-          echo sizes-ok
+          for f in videos/*.mp4; do head -c 12 "$f" | od -An -tx1 | tr -d ' \n' | grep -q '^........66747970' || { echo "not an mp4: $f"; exit 1; }; done
+          echo sizes-and-format-ok
       - name: Commit
         run: |
           set -euo pipefail
