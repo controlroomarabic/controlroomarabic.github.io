@@ -1,0 +1,64 @@
+name: episodes videos
+on:
+  push:
+    paths:
+      - '.github/workflows/episodes-videos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the episode, shorts, reels and quiz clips into videos/
+        run: |
+          set -euo pipefail
+          mkdir -p videos
+          curl -sSL --retry 3 --fail -o "videos/ep01.mp4" "https://drive.usercontent.google.com/download?id=1SMKYFn9luf2iQJxXfM6Lh9CACZK4e-mE&export=download"
+          curl -sSL --retry 3 --fail -o "videos/short-1.mp4" "https://drive.usercontent.google.com/download?id=1hL3bo3LRrb5uR1Zu4_FIVwPXQd3VjG89&export=download"
+          curl -sSL --retry 3 --fail -o "videos/short-2.mp4" "https://drive.usercontent.google.com/download?id=1XEevJqsUeYHUIHRC76VncQbrAy6EtIAE&export=download"
+          curl -sSL --retry 3 --fail -o "videos/short-3.mp4" "https://drive.usercontent.google.com/download?id=1QRiI6Q5Hu2leCpfdLdroW7AwXxuh6rnt&export=download"
+          curl -sSL --retry 3 --fail -o "videos/short-4.mp4" "https://drive.usercontent.google.com/download?id=1UkaiWaWuXE0RM7qtU40l4Ad28d0Rg0R7&export=download"
+          curl -sSL --retry 3 --fail -o "videos/short-5.mp4" "https://drive.usercontent.google.com/download?id=1CNDeVAxQ2tNhukekYmowZ1Lwk5k_8IhK&export=download"
+          curl -sSL --retry 3 --fail -o "videos/short-6.mp4" "https://drive.usercontent.google.com/download?id=1lUCtVkMcva3vwgr6errObGs-2QneApLa&export=download"
+          curl -sSL --retry 3 --fail -o "videos/reel-1.mp4" "https://drive.usercontent.google.com/download?id=1aWZIB7iiMWYtHP2occOKj0ad0EjgbGpj&export=download"
+          curl -sSL --retry 3 --fail -o "videos/reel-2.mp4" "https://drive.usercontent.google.com/download?id=1liF-YGNdz7N1zURwLP6FgRgwp31dMCyA&export=download"
+          curl -sSL --retry 3 --fail -o "videos/reel-3.mp4" "https://drive.usercontent.google.com/download?id=1XiiDt5NW0VVRh_eayrSogChpoW54TtuC&export=download"
+          curl -sSL --retry 3 --fail -o "videos/reel-4.mp4" "https://drive.usercontent.google.com/download?id=1cS-7IhuxWL3mlEKUpaH7tsxRMoEXm-dx&export=download"
+          curl -sSL --retry 3 --fail -o "videos/reel-5.mp4" "https://drive.usercontent.google.com/download?id=1yy7e9RBZ9zTfjHRwVREEBIllUR_L0bA6&export=download"
+          curl -sSL --retry 3 --fail -o "videos/reel-6.mp4" "https://drive.usercontent.google.com/download?id=1MNEls7HnM53rZQDybqfobzJkfYHwN9A7&export=download"
+          curl -sSL --retry 3 --fail -o "videos/quiz-1.mp4" "https://drive.usercontent.google.com/download?id=1eiMU22Iq_naaY1y8XELKLumM_w9So9o4&export=download"
+          curl -sSL --retry 3 --fail -o "videos/quiz-2.mp4" "https://drive.usercontent.google.com/download?id=1kMB69Qek03frlNorSPDyyXYcPn1Ttg6N&export=download"
+          curl -sSL --retry 3 --fail -o "videos/quiz-3.mp4" "https://drive.usercontent.google.com/download?id=1I72QQIJwfKgZ4LLMtchQfwllafvm-75q&export=download"
+          ls -l videos
+      - name: Verify every file
+        run: |
+          set -euo pipefail
+          test "$(stat -c%s videos/ep01.mp4)" = "21361155"
+          test "$(stat -c%s videos/short-1.mp4)" = "5784961"
+          test "$(stat -c%s videos/short-2.mp4)" = "4924247"
+          test "$(stat -c%s videos/short-3.mp4)" = "5352486"
+          test "$(stat -c%s videos/short-4.mp4)" = "5445102"
+          test "$(stat -c%s videos/short-5.mp4)" = "5443651"
+          test "$(stat -c%s videos/short-6.mp4)" = "4831889"
+          test "$(stat -c%s videos/reel-1.mp4)" = "4830812"
+          test "$(stat -c%s videos/reel-2.mp4)" = "4142643"
+          test "$(stat -c%s videos/reel-3.mp4)" = "4791239"
+          test "$(stat -c%s videos/reel-4.mp4)" = "4243392"
+          test "$(stat -c%s videos/reel-5.mp4)" = "4846220"
+          test "$(stat -c%s videos/reel-6.mp4)" = "4921616"
+          test "$(stat -c%s videos/quiz-1.mp4)" = "2281161"
+          test "$(stat -c%s videos/quiz-2.mp4)" = "1717768"
+          test "$(stat -c%s videos/quiz-3.mp4)" = "1808091"
+          for f in videos/*.mp4; do head -c 8 "$f" | od -An -tx1 | tr -d ' \n' | grep -q '^0000001c66747970' || { echo "not an mp4: $f"; exit 1; }; done
+          echo sizes-ok
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add videos
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "videos: add episode 1, six shorts, six reels and the quiz clips"
+          git push
