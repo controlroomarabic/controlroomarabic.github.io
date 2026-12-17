@@ -28,52 +28,52 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  min-height:100dvh;background:#05080a;color:#e8f1f2;
+  min-height:100dvh;background:var(--bg);color:var(--ink);
   font-family:CrsLink,"Cairo","Noto Sans Arabic",system-ui,sans-serif;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:22px 14px calc(24px + env(safe-area-inset-bottom));
-  background-image:radial-gradient(120% 60% at 50% -10%,#0d1a20 0%,#05080a 62%);
+  background-image:radial-gradient(120% 60% at 50% -10%,var(--panel) 0%,var(--bg) 62%);
 }
 body.locked{overflow:hidden}
 main{width:100%;max-width:468px}
 .hd{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:16px;width:100%}
 .hrow{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
-.hrow img{flex:0 0 auto;width:clamp(44px,14vw,58px);height:auto;border-radius:16px;display:block;box-shadow:0 0 0 1px #17262b,0 10px 30px -12px #000}
+.hrow img{flex:0 0 auto;width:clamp(44px,14vw,58px);height:auto;border-radius:16px;display:block;box-shadow:0 0 0 1px var(--line),0 10px 30px -12px #000}
 h1{font-size:clamp(18px,5.4vw,21px);font-weight:800;margin:0;letter-spacing:.2px;white-space:nowrap}
-.tag{font-size:13px;color:#8fa5aa;margin:10px 0 0;font-weight:600}
-.hint{font-size:11.5px;color:#6b8287;margin:9px 0 0;font-weight:600}
+.tag{font-size:13px;color:var(--dim);margin:10px 0 0;font-weight:600}
+.hint{font-size:11.5px;color:var(--dim);margin:9px 0 0;font-weight:600}
 .links{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
 .card{
   display:flex;align-items:center;gap:10px;padding:9px 11px;
-  background:#0b1215;border:1px solid #17262b;border-radius:16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
 }
 .row{
   flex:1 1 auto;display:flex;align-items:center;gap:11px;min-width:0;min-height:64px;
-  padding:4px 2px;border-radius:12px;text-decoration:none;color:#e8f1f2;
+  padding:4px 2px;border-radius:12px;text-decoration:none;color:var(--ink);
   transition:background .15s;
 }
-.row:active{background:#0f1b20}
-@media(hover:hover){.row:hover{background:#0f1b20}}
-.ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#05080a;border:1px solid #17262b}
+.row:active{background:var(--bg)}
+@media(hover:hover){.row:hover{background:var(--bg)}}
+.ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line)}
 .ic svg{width:21px;height:21px;display:block}
 .tx{flex:1 1 auto;display:flex;flex-direction:column;gap:1px;min-width:0}
 .tx b{font-size:15.5px;font-weight:700;line-height:1.5;padding-top:1px}
-.tx small{font-size:11px;color:#8fa5aa;font-weight:600;direction:ltr;text-align:right;unicode-bidi:plaintext;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx small{font-size:11px;color:var(--dim);font-weight:600;direction:ltr;text-align:right;unicode-bidi:plaintext;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qrbtn{
   flex:0 0 auto;width:64px;height:64px;padding:0;border:0;border-radius:10px;
   background:#fff;line-height:0;overflow:hidden;cursor:zoom-in;
-  box-shadow:0 0 0 1px #24444e,0 6px 16px -12px #000;
+  box-shadow:0 0 0 1px var(--line),0 6px 16px -12px #000;
   transition:transform .12s ease;
 }
 .qrbtn:active{transform:scale(.94)}
-.qrbtn:focus-visible{outline:2px solid #4fd8e8;outline-offset:2px}
+.qrbtn:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
 .qrbtn canvas{width:100%;height:100%;display:block}
-footer{margin-top:16px;text-align:center;color:#3d545b;font-size:11px}
+footer{margin-top:16px;text-align:center;color:var(--dim);font-size:11px}
 
 /* enlarged QR: the code and nothing else */
 .modal{
   position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
-  padding:28px;background:#04070a;cursor:zoom-out;
+  padding:28px;background:var(--bg);cursor:zoom-out;
 }
 .modal.open{display:flex}
 .qrcard{
@@ -90,6 +90,8 @@ footer{margin-top:16px;text-align:center;color:#3d545b;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
 </head>
 <body>
 <main>
