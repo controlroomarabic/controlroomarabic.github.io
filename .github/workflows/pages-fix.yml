@@ -1,0 +1,62 @@
+name: pages mobile fix
+on:
+  push:
+    paths:
+      - '.github/workflows/pages-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tighten the header on phones and add the new pages to the sitemap
+        run: |
+          python3 - <<'PY'
+          import io, sys, datetime
+
+          CSS = """/* MOBILEFIX */
+          @media(max-width:600px){
+            .top .wrap{flex-wrap:wrap;row-gap:6px;padding-block:8px}
+            .brand{font-size:13.5px;white-space:nowrap;gap:8px}
+            .brand span{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+            nav.nv{width:100%;margin-inline-start:0;gap:4px;flex-wrap:nowrap}
+            nav.nv a{flex:1 1 0;text-align:center;font-size:12.5px;padding:6px 3px;white-space:nowrap}
+          }
+          """
+
+          files = ["episodes/index.html", "episodes/ep01/index.html", "clips/index.html"]
+          for p in files:
+              s = io.open(p, encoding="utf-8").read()
+              if "MOBILEFIX" in s:
+                  print("already fixed:", p)
+                  continue
+              if "</style>" not in s:
+                  sys.exit("no style block in " + p)
+              s = s.replace("</style>", CSS + "</style>", 1)
+              io.open(p, "w", encoding="utf-8").write(s)
+              print("patched", p)
+
+          today = datetime.date.today().isoformat()
+          sm = io.open("sitemap.xml", encoding="utf-8").read()
+          add = ""
+          for loc in ("https://controlroomarabic.github.io/episodes/",
+                      "https://controlroomarabic.github.io/episodes/ep01/",
+                      "https://controlroomarabic.github.io/clips/"):
+              if loc not in sm:
+                  add += "  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (loc, today)
+          if add:
+              sm = sm.replace("</urlset>", add + "</urlset>", 1)
+              io.open("sitemap.xml", "w", encoding="utf-8").write(sm)
+              print("sitemap updated")
+          PY
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "controlroomarabic"
+          git config user.email "controlroomarabic@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "pages: tighten the header on phones, add the new pages to the sitemap"
+          git push
